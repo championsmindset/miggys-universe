@@ -1,8 +1,8 @@
 // Guarda la app en la tablet para que funcione sin internet.
 // Si cambias index.html, sube el número de versión para que la tablet descargue la nueva.
-const CACHE = 'mi-universo-v19';
+const CACHE = 'mi-universo-v20';
 importScripts('assets.js'); // self.ASSETS: todas las ilustraciones de img/ (se genera al importar imágenes)
-const FILES = ['./', './index.html', './assets.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', ...(self.ASSETS || [])];
+const FILES = ['./', './index.html', './assets.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', ...(self.ASSETS || [])];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
