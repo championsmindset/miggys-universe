@@ -18,6 +18,9 @@ MAP = {  # palabra clave en el nombre del archivo -> destino
     "sapo": "letras/s-sapo", "tucan": "letras/t-tucan", "unicornio": "letras/u-unicornio", "vaquita": "letras/v-vaca",
     "wallab": "letras/w-wallabi", "escarabajo": "letras/x-xilofago", "xilofago": "letras/x-xilofago", "yegua": "letras/y-yegua",
     "cebra": "letras/z-zebra", "zebra": "letras/z-zebra",
+    "nutria caricaturesca": "letras/q-quiya",   # la de dientes grandes es el quiyá (coipo)
+    "poni": "letras/y-yegua", "canguro": "letras/w-wallabi", "vaca holstein": "letras/v-vaca",
+    "caballete": "menu/pizarra",
     "abejorro": "animales/abeja", "buho": "animales/buho", "caballo": "animales/caballo",
     "cachorro dorado": "animales/perro", "cachorro lobo": "animales/lobo", "cerdito": "animales/cerdito",
     "corderito": "animales/oveja", "chirpiando": "animales/pollito", "gallo": "animales/gallo",
@@ -35,7 +38,10 @@ MAP = {  # palabra clave en el nombre del archivo -> destino
 done = []
 for f in sorted(src.rglob("*.png")):
     k = key(f.stem)
-    hits = [v for w, v in MAP.items() if w in k]
+    # si varias palabras coinciden, gana la más larga (la más específica: "vaca holstein" antes que "vaca")
+    found = sorted((w for w in MAP if w in k), key=len, reverse=True)
+    if len(found) > 1 and len(found[0]) > len(found[1]): found = found[:1]
+    hits = sorted({MAP[w] for w in found})
     if len(hits) != 1:
         print("SIN ASIGNAR / AMBIGUO:", f.name, hits); continue
     dest = game / "img" / (hits[0] + ".webp")
