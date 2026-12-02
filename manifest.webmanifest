@@ -1,0 +1,17 @@
+{
+  "name": "Miggy's Universe",
+  "short_name": "Miggy",
+  "description": "Juegos de letras, figuras, colores, números, idiomas y animales.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1b0f52",
+  "theme_color": "#2d1b78",
+  "lang": "es",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

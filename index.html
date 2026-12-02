@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2d1b78">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Miggy's Universe</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --sky1:#1b0f52; --sky2:#3f2bb0; --ink:#2a2140; --paper:#fff8ec;
+  --ease-out:cubic-bezier(.2,.9,.3,1.2);
+  --u:1vmin;
+}
+*{box-sizing:border-box}
+html{
+  height:100%;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-text-size-adjust:100%;
+  overscroll-behavior:none;
+}
+/* Toda la app son controles para un niño: no hay texto que copiar. */
+body{
+  margin:0; height:100dvh; overflow:hidden;
+  font-family:"Nunito","Baloo 2","Comic Sans MS",system-ui,sans-serif; font-weight:800;
+  color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%, var(--sky2), var(--sky1) 70%);
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  touch-action:manipulation;
+}
+button{
+  font:inherit; color:inherit; border:0; cursor:pointer;
+  touch-action:manipulation; -webkit-user-select:none; user-select:none;
+  transition:transform 120ms var(--ease-out), filter 120ms;
+}
+button:active{transform:scale(.93)}
+
+/* ---------- ilustraciones ---------- */
+.art{width:1.1em;height:1.1em;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.imgbtn{background:none!important;box-shadow:none!important;padding:0!important;border-radius:50%}
+.imgbtn img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 .8vmin .4vmin rgba(0,0,0,.28))}
+.chip.imgbtn{opacity:.55}
+.chip.imgbtn.on{opacity:1;scale:1.12}
+/* voz apagada: bocina gris con una raya roja encima */
+.voice-toggle{position:relative;margin-right:3vmin}
+.voice-toggle.muted{opacity:1}
+.voice-toggle.muted img{filter:grayscale(1) brightness(.85)}
+.voice-toggle.muted::after{content:"";position:absolute;left:8%;right:8%;top:calc(50% - .8vmin);height:1.6vmin;border-radius:1vmin;
+  background:#ff3b5c;box-shadow:0 0 0 .5vmin #fff;rotate:-45deg}
+
+/* ---------- cielo ---------- */
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+
+.screen{position:absolute;inset:0;display:none;flex-direction:column;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.screen.on{display:flex}
+
+/* ---------- inicio ---------- */
+.title{margin:3vmin 0 0;text-align:center;font-size:8vmin;letter-spacing:.02em;
+  text-shadow:0 .8vmin 0 rgba(0,0,0,.25)}
+.title{margin:2vmin 0 0;line-height:0}
+.title img{height:20vmin;width:auto;pointer-events:none;filter:drop-shadow(0 1vmin 1vmin rgba(0,0,0,.35))}
+.planets{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;place-items:center;padding:3vmin 5vmin 5vmin}
+@media (orientation:portrait){.planets{grid-template-columns:repeat(2,1fr)}}
+.planet{
+  width:min(30vmin,240px);background:none;padding:0;
+  display:flex;flex-direction:column;align-items:center;gap:1vmin;
+  animation:float 4s ease-in-out infinite; animation-delay:var(--d,0s);
+}
+.planet img{width:100%;aspect-ratio:1;display:block;pointer-events:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 1.4vmin 1vmin rgba(0,0,0,.35)) drop-shadow(0 0 4vmin color-mix(in srgb,var(--c) 55%,transparent))}
+.planet small{font-size:3.4vmin;text-shadow:0 .4vmin 0 rgba(0,0,0,.35)}
+@keyframes float{50%{translate:0 -1.6vmin}}
+
+/* ---------- barra de juego ---------- */
+.bar{display:flex;align-items:center;gap:2vmin;padding:2vmin 3vmin 1vmin;min-height:15vmin}
+.home-btn{width:13vmin;height:13vmin;border-radius:50%;background:#fff;font-size:7vmin;
+  box-shadow:0 .9vmin 0 rgba(0,0,0,.25);flex:none}
+.bar-title{font-size:11vmin;flex:none}
+.bar-extra{display:flex;gap:2vmin;align-items:center;margin-left:auto}
+.chip{width:12vmin;height:12vmin;border-radius:3vmin;background:rgba(255,255,255,.18);font-size:6.5vmin;
+  box-shadow:0 .7vmin 0 rgba(0,0,0,.2)}
+.chip.on{background:#fff;box-shadow:0 .7vmin 0 rgba(0,0,0,.3),0 0 0 .7vmin #ffd43b}
+.stage{flex:1;position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1vmin 3vmin 3vmin}
+
+/* ---------- celebraciones ---------- */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.burst{position:fixed;left:50%;top:45%;font-size:30vmin;z-index:49;pointer-events:none;
+  translate:-50% -50%;animation:burst 1.2s var(--ease-out) forwards}
+@keyframes burst{0%{scale:0;rotate:-90deg;opacity:1}40%{scale:1.15;rotate:10deg}70%{scale:1;opacity:1}100%{scale:1.6;opacity:0}}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{translate:-2vmin 0}40%,80%{translate:2vmin 0}}
+.dance{animation:dance .9s var(--ease-out)}
+@keyframes dance{25%{rotate:-12deg;scale:1.2}50%{rotate:12deg;scale:1.25}75%{rotate:-6deg;scale:1.1}}
+.pop-in{animation:popin .5s var(--ease-out)}
+@keyframes popin{from{scale:.2;opacity:0}}
+
+/* ---------- tarjeta grande (zoom) ---------- */
+.zoom{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(20,10,60,.55);animation:fade .2s}
+.zoom .zc{background:var(--c,#fff);border-radius:6vmin;padding:4vmin 8vmin;display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 2vmin 0 rgba(0,0,0,.25);animation:popin .45s var(--ease-out)}
+.zl{font-size:14vmin;line-height:1}
+.ze{font-size:34vmin;line-height:1.1}
+.zw{font-size:9vmin}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- letras ---------- */
+.lgrid{width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(max(15vmin,96px),1fr));gap:2vmin;align-content:start;padding:1vmin}
+.lcard{position:relative;aspect-ratio:1;border-radius:3vmin;background:var(--c);
+  box-shadow:0 .9vmin 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lcard .ll{position:absolute;top:.8vmin;left:1.6vmin;font-size:5.5vmin;text-shadow:0 .4vmin 0 rgba(0,0,0,.25)}
+.lcard .le{font-size:8vmin;margin-top:2vmin}
+.lcard .le .art{width:1.35em;height:1.35em;margin-top:-1vmin;filter:drop-shadow(0 .5vmin .4vmin rgba(0,0,0,.25))}
+.lcard .lw{font-size:2.4vmin;background:rgba(255,255,255,.9);color:var(--ink);border-radius:2vmin;padding:.2vmin 1.4vmin;margin-top:.4vmin}
+.frow{display:flex;gap:5vmin;justify-content:center;flex-wrap:wrap}
+.lcard.big{width:min(30vmin,260px)}
+.lcard.big .ll{font-size:9vmin}
+.lcard.big .le{font-size:15vmin}
+.lcard.big .lw{font-size:4vmin}
+.lcard.right{box-shadow:0 .9vmin 0 rgba(0,0,0,.25),0 0 0 1.2vmin #ffd43b;animation:dance .9s}
+.ask{font-size:9vmin;background:rgba(255,255,255,.18);border-radius:50%;width:16vmin;height:16vmin;margin-bottom:4vmin}
+
+/* ---------- figuras ---------- */
+.stage-figuras{justify-content:space-around;gap:3vmin}
+.board{background:linear-gradient(#f1dfbd,#e2c899);border-radius:4vmin;padding:3vmin;display:flex;gap:3vmin;flex-wrap:wrap;justify-content:center;
+  box-shadow:0 1.4vmin 0 #b89566, inset 0 0 0 .6vmin rgba(255,255,255,.35);max-width:96vw}
+.slot,.piece{width:min(20vmin,180px);aspect-ratio:1}
+.slot svg,.piece svg{width:100%;height:100%;display:block;overflow:visible}
+.slot.filled{animation:popin .35s var(--ease-out)}
+.tray{display:flex;gap:4vmin;flex-wrap:wrap;justify-content:center;min-height:min(20vmin,180px)}
+.piece{touch-action:none;cursor:grab;filter:drop-shadow(0 1vmin 0 rgba(0,0,0,.25));position:relative}
+.piece.drag{z-index:30;filter:drop-shadow(0 3vmin 2vmin rgba(0,0,0,.35))}
+.piece.done{visibility:hidden}
+
+/* ---------- colores / globos ---------- */
+.stage-colores{padding:0}
+.field{position:relative;width:100%;height:100%;overflow:hidden;
+  background:linear-gradient(#bfe6ff,#e9f7ff 70%,#d9f5c7);border-radius:5vmin 5vmin 0 0}
+.balloon{position:absolute;left:0;top:0;border-radius:50% 50% 47% 47%;background:
+  radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 8%, transparent 9%),
+  radial-gradient(circle at 40% 35%, color-mix(in srgb,var(--c) 70%,#fff), var(--c) 60%);
+  box-shadow:inset -1.2vmin -1.6vmin 0 rgba(0,0,0,.12);touch-action:none;will-change:transform}
+.balloon .string{position:absolute;left:50%;top:99%;width:40%;height:85%;translate:-50% 0;pointer-events:none}
+.balloon .string svg{width:100%;height:100%;display:block;overflow:visible}
+.balloon::before{content:"";position:absolute;left:calc(50% - 1.2vmin);top:97%;border:1.2vmin solid transparent;border-bottom-color:var(--c);transform:rotate(180deg)}
+.balloon.nope{filter:brightness(.8)}
+.swatch{width:14vmin;height:14vmin;border-radius:50%;box-shadow:0 .9vmin 0 rgba(0,0,0,.25),0 0 0 1vmin #fff;font-size:6vmin}
+.score{display:flex;gap:1vmin;font-size:5vmin}
+
+/* ---------- números ---------- */
+.piano{display:flex;gap:1.4vmin;width:100%;height:100%;align-items:stretch;padding-top:2vmin}
+.key{flex:1;border-radius:3vmin 3vmin 6vmin 6vmin;background:linear-gradient(color-mix(in srgb,var(--c) 70%,#fff),var(--c));
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2vmin 0 3vmin;
+  box-shadow:0 1.2vmin 0 color-mix(in srgb,var(--c) 65%,#000)}
+.key:active{transform:translateY(1vmin);box-shadow:0 .2vmin 0 color-mix(in srgb,var(--c) 65%,#000)}
+.key small{font-size:3.6vmin;opacity:.9}
+.key b{font-size:10vmin;line-height:1;text-shadow:0 .5vmin 0 rgba(0,0,0,.25)}
+.key span{font-size:2.8vmin;background:rgba(255,255,255,.9);color:var(--ink);border-radius:2vmin;padding:.3vmin 1vmin}
+.bignum{font-size:18vmin;line-height:1;min-height:18vmin;color:#ffd43b;text-shadow:0 1vmin 0 rgba(0,0,0,.25)}
+.count{display:flex;flex-wrap:wrap;gap:3vmin;justify-content:center;max-width:90vw}
+.citem{position:relative;font-size:14vmin;width:19vmin;height:19vmin;border-radius:50%;background:rgba(255,255,255,.12);line-height:1}
+.citem.counted{background:rgba(255,212,59,.35);animation:dance .6s}
+.citem i{position:absolute;right:-1vmin;top:-1vmin;font-style:normal;font-size:5vmin;width:8vmin;height:8vmin;border-radius:50%;
+  background:#ff4d6d;display:flex;align-items:center;justify-content:center;box-shadow:0 .5vmin 0 rgba(0,0,0,.25)}
+
+/* ---------- idiomas ---------- */
+.flag{width:12vmin;height:12vmin;border-radius:50%;padding:0;overflow:hidden;background:none;opacity:.55;margin:0 1vmin;
+  box-shadow:0 0 0 .5vmin rgba(255,255,255,.6),0 .8vmin 0 rgba(0,0,0,.25)}
+.flag.on{opacity:1;scale:1.15;box-shadow:0 0 0 .9vmin #ffd43b,0 .8vmin 0 rgba(0,0,0,.25)}
+.flag svg,.bigflag svg{width:100%;height:100%;display:block}
+.chal .bigflag{width:16vmin;height:16vmin;border-radius:50%;overflow:hidden;box-shadow:0 0 0 .6vmin #fff,0 .8vmin 0 rgba(0,0,0,.2)}
+.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4vmin;width:100%;max-width:1100px}
+.wtile{border-radius:3.4vmin;background:var(--c);min-height:22vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 1vmin 0 rgba(0,0,0,.25);color:var(--fg,#fff)}
+.wtile b{font-size:11vmin;line-height:1}
+.wtile span{font-size:4.2vmin;margin-top:1vmin}
+.wtile.light{--fg:#2a2140}
+.micbtn{width:17vmin;height:17vmin;border-radius:50%;font-size:9vmin;background:#ff4d6d;
+  box-shadow:0 1.2vmin 0 #b0213e}
+.micbtn.listening{animation:pulse 1s ease-in-out infinite}
+.micbtn.off{filter:grayscale(1);opacity:.4}
+@keyframes pulse{50%{scale:1.14}}
+.chal .zc{background:#fff;color:var(--ink);gap:2vmin}
+.chal .cnum{font-size:30vmin;line-height:1;color:#7a5cff}
+.chal .csw{width:34vmin;height:34vmin;border-radius:50%;box-shadow:inset 0 0 0 .8vmin rgba(0,0,0,.12)}
+.hint{font-size:3.4vmin;opacity:.8;margin-top:2vmin;text-align:center}
+
+/* ---------- animales ---------- */
+.farm{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;
+  background:radial-gradient(80% 60% at 50% 100%,#7bd043 0 60%,transparent 61%);border-radius:5vmin}
+.ani{font-size:36vmin;line-height:1;background:none;transition:transform 80ms linear}
+.bubble{min-height:12vmin;font-size:9vmin;background:#fff;color:var(--ink);border-radius:6vmin;padding:1vmin 5vmin;
+  box-shadow:0 1vmin 0 rgba(0,0,0,.2);visibility:hidden}
+.bubble.show{visibility:visible;animation:popin .4s var(--ease-out)}
+.controls{display:flex;gap:6vmin;align-items:center}
+.nextbtn{width:15vmin;height:15vmin;border-radius:50%;background:#fff;font-size:8vmin;box-shadow:0 1vmin 0 rgba(0,0,0,.25)}
+.meter{width:40vmin;height:2.4vmin;border-radius:2vmin;background:rgba(255,255,255,.3);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#ffd43b;border-radius:2vmin;transition:width 80ms linear}
+
+/* ---------- pantalla de inicio ---------- */
+.start{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;
+  padding:3vmin;background:radial-gradient(90% 80% at 50% 40%, #5cc8ff, #1e8fff 55%, #0b5fd6)}
+.logo{width:min(92vw,120vmin);max-height:72vh;object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 2vmin 2vmin rgba(0,30,90,.35));animation:logoIn .9s var(--ease-out) both, bob 3.5s ease-in-out .9s infinite}
+/* logo arriba y botón debajo, también con la tablet acostada */
+@media (orientation:landscape){
+  .logo{width:auto;height:min(62vh,70vmin);max-width:80vw}
+  #startBtn{width:22vmin!important;height:22vmin!important}
+}
+@keyframes logoIn{from{scale:.3;opacity:0;rotate:-6deg}}
+@keyframes bob{50%{translate:0 -1.5vmin;rotate:1deg}}
+#startBtn{flex:none;width:30vmin;height:30vmin;border-radius:50%;background:linear-gradient(#ff4fb0,#e0128a);color:#fff;font-size:14vmin;
+  padding-left:2vmin;box-shadow:0 2vmin 0 #a60d66,0 0 0 3vmin rgba(160,230,40,.45);animation:pulse2 1.6s ease-in-out infinite}
+@keyframes pulse2{50%{scale:1.06}}
+
+@media (prefers-reduced-motion:reduce){
+  .planet,#sky i,.logo,#startBtn{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<section id="home" class="screen on">
+  <h1 class="title"><img src="img/logo.webp" alt="Miggy's Universe" draggable="false"></h1>
+  <div class="planets">
+    <button class="planet" data-game="letras"   style="--c:#ff8a3d;--d:0s"><img src="img/menu/letras.webp" alt=""><small>Letras</small></button>
+    <button class="planet" data-game="figuras"  style="--c:#2fbf9f;--d:.6s"><img src="img/menu/figuras.webp" alt=""><small>Figuras</small></button>
+    <button class="planet" data-game="colores"  style="--c:#ff4d8d;--d:1.2s"><img src="img/menu/colores.webp" alt=""><small>Colores</small></button>
+    <button class="planet" data-game="numeros"  style="--c:#3d9bff;--d:.3s"><img src="img/menu/numeros.webp" alt=""><small>Números</small></button>
+    <button class="planet" data-game="idiomas"  style="--c:#a06bff;--d:.9s"><img src="img/menu/idiomas.webp" alt=""><small>Idiomas</small></button>
+    <button class="planet" data-game="animales" style="--c:#7bd043;--d:1.5s"><img src="img/menu/animales.webp" alt=""><small>Animales</small></button>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="bar">
+    <button class="home-btn imgbtn" id="homeBtn" aria-label="Inicio"><img src="img/ui/inicio.webp" alt=""></button>
+    <div class="bar-title" id="gameTitle"></div>
+    <div class="bar-extra" id="barExtra"></div>
+  </div>
+  <div class="stage" id="stage"></div>
+</section>
+
+<div id="start" class="start">
+  <img class="logo" src="img/logo.webp" alt="Miggy's Universe" draggable="false">
+  <button id="startBtn" class="imgbtn" aria-label="Jugar"><img src="img/ui/jugar.webp" alt=""></button>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script src="assets.js"></script>
+<script>
+'use strict';
+/* ================= utilidades ================= */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+const rand = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* ================= voz ================= */
+const TTS = 'speechSynthesis' in window;
+let VOICES = [];
+function loadVoices() { if (TTS) VOICES = speechSynthesis.getVoices(); }
+if (TTS) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const LANG_PREF = { es: ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-ES'], en: ['en-US', 'en-GB'], fr: ['fr-FR', 'fr-CA'] };
+function voiceFor(lang) {
+  const n = v => v.lang.replace('_', '-').toLowerCase();
+  for (const l of LANG_PREF[lang]) { const v = VOICES.find(v => n(v) === l.toLowerCase()); if (v) return v; }
+  return VOICES.find(v => n(v).startsWith(lang));
+}
+let speakSeq = 0;
+/* Voces grabadas: voz/<idioma>/<huella>.mp3 (Paloma, Ava, Denise).
+   Si una frase no tiene audio, la dice la voz de la tablet. */
+let voiceAudio = null;
+function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h.toString(16).padStart(8, '0'); }
+function clipFor(text, lang) { const p = `./voz/${lang}/${fnv(text.trim())}.mp3`; return HAVE.has(p) ? p : null; }
+// Las grabaciones terminan con ~0.8 s de silencio: damos la frase por terminada
+// 0.65 s antes del final para que lo siguiente (sonido del animal, otra frase) entre enseguida.
+const CLIP_TAIL = .65;
+function playClip(src) {
+  return new Promise(res => {
+    const a = new Audio(src); voiceAudio = a;
+    let done = false, poll = 0;
+    const fin = () => { if (!done) { done = true; clearInterval(poll); if (voiceAudio === a) voiceAudio = null; res(); } };
+    a.onended = fin; a.onerror = fin; a.onpause = fin;
+    a.play().then(() => {
+      poll = setInterval(() => { if (a.duration && a.currentTime >= a.duration - CLIP_TAIL) fin(); }, 25);
+    }).catch(fin);
+    setTimeout(fin, 15000);
+  });
+}
+function stopVoice() { if (voiceAudio) voiceAudio.pause(); }
+function speakOne(text, lang = 'es', { rate = .9, pitch = 1.15 } = {}) {
+  const clip = clipFor(text, lang);
+  if (clip) return playClip(clip);
+  if (!TTS) return sleep(300);
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text);
+    const v = voiceFor(lang);
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : LANG_PREF[lang][0];
+    u.rate = rate; u.pitch = pitch;
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    u.onend = fin; u.onerror = fin;
+    setTimeout(fin, Math.max(2200, text.length * 170));
+    speechSynthesis.speak(u);
+  });
+}
+/* say: interrumpe lo anterior. sayList: frases seguidas (p.ej. español y luego inglés). */
+function say(text, lang = 'es', opts) { return sayList([[text, lang, opts]]); }
+async function sayList(parts) {
+  const my = ++speakSeq;
+  if (TTS) speechSynthesis.cancel();
+  stopVoice();
+  for (const [t, l, o] of parts) {
+    if (my !== speakSeq) return;
+    await speakOne(t, l, o);
+  }
+}
+function hush() { speakSeq++; if (TTS) speechSynthesis.cancel(); stopVoice(); }
+
+/* Todas las frases que dice el juego, para grabarlas (herramientas/generar_voces.py).
+   Si agregas una frase nueva en el código, agrégala aquí también. */
+function allPhrases() {
+  const P = new Map(), add = (t, l = 'es') => P.set(l + '|' + t, [l, t]);
+  add('¡Hola, Miguel! ¡Vamos a jugar!');
+  Object.values(GAMES).forEach(g => add(g.name));
+  PRAISE.forEach(p => add(p));
+  ENCOURAGE.forEach(p => add(p));
+  for (const L of LETTERS) {
+    add(`${L[1]}, de ${L[2]}`); add(`¿Dónde está ${L[4]} ${L[2]}?`);
+    add(`${L[4] === 'la' ? 'Esa' : 'Ese'} es ${L[4]} ${L[2]}.`); add(`¡${cap(L[2])}!`);
+  }
+  for (const s of SHAPES) { add(cap(s.es)); add(`¡${cap(s.es)}!`); add(s.en, 'en'); }
+  add('¡Pon cada figura en su lugar!'); add('¡Otra vez!');
+  for (const c of COLORS) {
+    add(`¡Toca los globos ${c.pl}!`); add(`¡${cap(c.es)}!`); add(`Ese es ${c.es}.`);
+    add(c.es); add(c.en, 'en'); add(c.fr, 'fr');
+  }
+  NUM.es.forEach(n => add(n));
+  for (let i = 1; i <= 10; i++) for (const l of ['es', 'en', 'fr']) add(String(i), l);
+  add('¡Vamos a contar! Toca cada uno.'); add('¡Es uno!');
+  for (let n = 2; n <= 10; n++) add(`¡Son ${NUM.es[n - 1]}!`);
+  add('Español'); add('English', 'en'); add('Français', 'fr');
+  for (const l of ['en', 'fr']) {
+    NUM.es.forEach(n => add(`¿Cómo se dice ${n} en ${LANG_NAME[l]}?`));
+    COLORS.forEach(c => add(`¿Cómo se dice ${c.es} en ${LANG_NAME[l]}?`));
+  }
+  add('Se dice'); add('¡Repite conmigo!');
+  for (const A of FARM) { add(`¿Cómo hace ${A[2]} ${A[0]}?`); add(A[3]); }
+  add('¡Inténtalo otra vez! Toca el micrófono.'); add('Toca el animal para escucharlo.');
+  return [...P.values()];
+}
+
+/* ================= sonidos ================= */
+let AC = null;
+function ac() {
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function tone(f, d = .3, type = 'sine', vol = .2, t0 = 0) {
+  const a = ac(); if (!a) return;
+  const t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+const SFX = {
+  tap() { tone(660, .12, 'triangle', .15); },
+  good() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .28, 'triangle', .18, i * .09)); },
+  soft() { tone(330, .18, 'sine', .14); tone(262, .26, 'sine', .14, .14); },
+  snap() { tone(880, .1, 'triangle', .18); tone(1320, .16, 'triangle', .14, .07); },
+  pop() {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(110, t + .12);
+    g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .14);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + .16);
+  },
+};
+const NOTES = [261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25, 587.33, 659.25];
+function note(i) { tone(NOTES[i], .7, 'triangle', .22); tone(NOTES[i] * 2, .4, 'sine', .05); }
+
+/* ================= confeti y festejo ================= */
+const cv = $('#confetti'), cx = cv.getContext('2d');
+let parts = [], confRaf = 0;
+function fitCanvas() { const dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+addEventListener('resize', fitCanvas); fitCanvas();
+const CONF = ['#ff4d6d', '#ffd43b', '#4dabf7', '#69db7c', '#b197fc', '#ff922b'];
+function confetti(n = 140, x = innerWidth / 2, y = innerHeight * .45, colors = CONF, spread = innerWidth * .3, power = 16) {
+  for (let i = 0; i < n; i++) parts.push({
+    x: x + (Math.random() - .5) * spread, y, vx: (Math.random() - .5) * power, vy: -Math.random() * power - power * .3,
+    s: 6 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: rand(colors), life: 0,
+  });
+  if (!confRaf) confRaf = requestAnimationFrame(stepConf);
+}
+function stepConf() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.y < innerHeight + 40 && p.life < 220);
+  for (const p of parts) {
+    p.life++; p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore();
+  }
+  confRaf = parts.length ? requestAnimationFrame(stepConf) : 0;
+}
+const PRAISE = [
+  '¡Muy bien!', '¡Bravo!', '¡Excelente!', '¡Genial!', '¡Lo lograste!', '¡Súper!', '¡Eres un campeón!',
+  '¡Fantástico!', '¡Increíble!', '¡Así se hace!', '¡Eso es!', '¡Maravilloso!', '¡Perfecto!', '¡Qué bien lo hiciste!',
+  '¡Muy bien, Miguel!', '¡Bravo, Miguel!', '¡Eres una estrella!', '¡Qué inteligente eres!', '¡Wow, lo hiciste increíble!',
+  '¡Choca esos cinco!', '¡Sí, señor!', '¡Lo hiciste súper bien!', '¡Estoy muy orgullosa de ti!', '¡Eres un genio!',
+];
+// Para cuando se equivoca: siempre suave, nunca "perdiste".
+const ENCOURAGE = [
+  '¡Casi!', '¡Uy, casi!', '¡Inténtalo otra vez!', '¡Tú puedes!', '¡Sigue intentando!', '¡Mmm, ese no es!',
+  '¡Busca otra vez!', '¡Muy cerca!', '¡Vamos, otra vez!', '¡Prueba con otro!', '¡No pasa nada, otra vez!', '¡Tú puedes, Miguel!',
+];
+// Elige al azar sin repetir la misma frase dos veces seguidas.
+const lastPick = new Map();
+function pick(list) {
+  let x; do { x = rand(list); } while (list.length > 1 && x === lastPick.get(list));
+  lastPick.set(list, x); return x;
+}
+function celebrate(before) {
+  SFX.good(); confetti();
+  const star = h('div', { class: 'burst' }, icon(rand(['ui/trofeo', 'contar/estrella'])));
+  document.body.append(star); setTimeout(() => star.remove(), 1200);
+  return before ? sayList([[before, 'es'], [pick(PRAISE), 'es']]) : say(pick(PRAISE));
+}
+
+/* ================= datos ================= */
+// [letra, nombre de la letra, palabra, emoji, artículo]
+const LETTERS = [
+  ['A', 'a', 'águila', '🦅', 'el'], ['B', 'be', 'burro', '🐴', 'el'], ['C', 'ce', 'conejo', '🐰', 'el'],
+  ['D', 'de', 'delfín', '🐬', 'el'], ['E', 'e', 'elefante', '🐘', 'el'], ['F', 'efe', 'foca', '🦭', 'la'],
+  ['G', 'ge', 'gato', '🐱', 'el'], ['H', 'hache', 'hipopótamo', '🦛', 'el'], ['I', 'i', 'iguana', '🦎', 'la'],
+  ['J', 'jota', 'jirafa', '🦒', 'la'], ['K', 'ka', 'koala', '🐨', 'el'], ['L', 'ele', 'león', '🦁', 'el'],
+  ['M', 'eme', 'mono', '🐵', 'el'], ['N', 'ene', 'nutria', '🦦', 'la'], ['Ñ', 'eñe', 'ñandú', '🐦', 'el'],
+  ['O', 'o', 'oso', '🐻', 'el'], ['P', 'pe', 'pato', '🦆', 'el'], ['Q', 'cu', 'quiyá', '🦫', 'el'],
+  ['R', 'erre', 'ratón', '🐭', 'el'], ['S', 'ese', 'sapo', '🐸', 'el'], ['T', 'te', 'tucán', '🦜', 'el'],
+  ['U', 'u', 'unicornio', '🦄', 'el'], ['V', 've', 'vaca', '🐮', 'la'], ['W', 'doble ve', 'wallabi', '🦘', 'el'],
+  ['X', 'equis', 'xilófago', '🪲', 'el'], ['Y', 'ye', 'yegua', '🐎', 'la'], ['Z', 'zeta', 'zebra', '🦓', 'la'],
+];
+const CARD_COLORS = ['#ff8a3d', '#3d9bff', '#2fbf71', '#a06bff'];
+
+function poly(n, r = 44, cx = 50, cy = 50, inner = 0, rot = -90) {
+  const total = inner ? n * 2 : n, pts = [];
+  for (let i = 0; i < total; i++) {
+    const a = (rot + i * 360 / total) * Math.PI / 180, rr = inner && i % 2 ? inner : r;
+    pts.push((cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1));
+  }
+  return 'M' + pts.join(' L') + 'Z';
+}
+const SHAPES = [
+  { es: 'círculo', en: 'circle', c: '#7fd4b0', d: 'M6 50 A44 44 0 1 0 94 50 A44 44 0 1 0 6 50Z' },
+  { es: 'corazón', en: 'heart', c: '#ff6b8b', d: 'M50 90 C20 68 5 50 5 31 C5 16 16 7 29 7 C39 7 46 13 50 21 C54 13 61 7 71 7 C84 7 95 16 95 31 C95 50 80 68 50 90Z' },
+  { es: 'triángulo', en: 'triangle', c: '#1f9a8a', d: 'M50 7 L95 88 L5 88Z' },
+  { es: 'flecha', en: 'arrow', c: '#ffa3c4', d: 'M50 5 L92 46 L69 46 L69 95 L31 95 L31 46 L8 46Z' },
+  { es: 'óvalo', en: 'oval', c: '#9c7a62', d: 'M5 50 A45 31 0 1 0 95 50 A45 31 0 1 0 5 50Z' },
+  { es: 'trapecio', en: 'trapezium', c: '#f0607a', d: 'M28 22 L72 22 L95 80 L5 80Z' },
+  { es: 'forma de ele', en: 'L shape', c: '#7f8cf5', d: 'M16 5 L44 5 L44 67 L86 67 L86 95 L16 95Z' },
+  { es: 'semicírculo', en: 'half circle', c: '#c09bf5', d: 'M5 32 L95 32 A45 45 0 0 1 5 32Z' },
+  { es: 'estrella', en: 'star', c: '#ffc93c', d: poly(5, 47, 50, 54, 20) },
+  { es: 'cuadrado', en: 'square', c: '#ff9f6b', d: 'M10 10 L90 10 L90 90 L10 90Z' },
+  { es: 'pentágono', en: 'pentagon', c: '#5fd8c8', d: poly(5, 46, 50, 53) },
+  { es: 'paralelogramo', en: 'parallelogram', c: '#c98fb0', d: 'M30 22 L96 22 L70 78 L4 78Z' },
+  { es: 'hexágono', en: 'hexagon', c: '#f58fb0', d: poly(6, 46) },
+  { es: 'rectángulo', en: 'rectangle', c: '#4f6bd8', d: 'M4 26 L96 26 L96 74 L4 74Z' },
+  { es: 'luna', en: 'moon', c: '#b68ee0', d: 'M62 5 A46 46 0 1 0 62 95 A50 50 0 0 1 62 5Z' },
+  { es: 'cruz', en: 'cross', c: '#4cc9e0', d: 'M36 5 H64 V36 H95 V64 H64 V95 H36 V64 H5 V36 H36Z' },
+];
+function svgShape(s, hole) {
+  return hole
+    ? `<svg viewBox="0 0 100 100"><path d="${s.d}" fill="rgba(120,80,30,.22)" stroke="rgba(255,255,255,.9)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/></svg>`
+    : `<svg viewBox="0 0 100 100"><path d="${s.d}" fill="${s.c}" stroke="rgba(0,0,0,.12)" stroke-width="2" stroke-linejoin="round"/><path d="${s.d}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-dasharray="4 4" transform="translate(50 50) scale(.84) translate(-50 -50)"/></svg>`;
+}
+
+const COLORS = [
+  { es: 'rojo', pl: 'rojos', en: 'red', fr: 'rouge', hex: '#ef2b2b' },
+  { es: 'azul', pl: 'azules', en: 'blue', fr: 'bleu', hex: '#1f6fff' },
+  { es: 'amarillo', pl: 'amarillos', en: 'yellow', fr: 'jaune', hex: '#ffd400', light: 1 },
+  { es: 'verde', pl: 'verdes', en: 'green', fr: 'vert', hex: '#22b14c' },
+  { es: 'naranja', pl: 'naranjas', en: 'orange', fr: 'orange', hex: '#ff8a00' },
+  { es: 'morado', pl: 'morados', en: 'purple', fr: 'violet', hex: '#8e44d6' },
+  { es: 'rosa', pl: 'rosas', en: 'pink', fr: 'rose', hex: '#ff6fb5' },
+  { es: 'marrón', pl: 'marrones', en: 'brown', fr: 'marron', hex: '#8b5a2b' },
+  { es: 'negro', pl: 'negros', en: 'black', fr: 'noir', hex: '#222222' },
+  { es: 'blanco', pl: 'blancos', en: 'white', fr: 'blanc', hex: '#ffffff', light: 1 },
+];
+const NUM = {
+  es: ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'],
+  en: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
+  fr: ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'],
+};
+const NOTE_NAMES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Do', 'Re', 'Mi'];
+const KEY_COLORS = ['#ff4d6d', '#ff7a3d', '#ff9f1c', '#f5b800', '#b5c800', '#6cc644', '#2fbf71', '#1fa2a8', '#3d7bff', '#7a5cff'];
+// palabras que el reconocimiento de voz suele confundir
+const ALIAS = {
+  en: { one: ['won', 'juan'], two: ['to', 'too', 'tu'], three: ['tree', 'free'], four: ['for', 'fore', 'for'], five: ['fight'], six: ['sex', 'sics'],
+        eight: ['ate', 'eat'], nine: ['nein'], ten: ['tan', 'tin'], red: ['read', 'rad', 'bread'], blue: ['blew', 'blu'], pink: ['bink'], white: ['why', 'wait'] },
+  fr: { un: ['hein', 'un', '1', 'une'], deux: ['de', 'deu', 'des', 'd\'eux'], trois: ['troi'], quatre: ['cat', 'catre', 'quatres'], cinq: ['sink', 'saint', 'sank'],
+        six: ['cis', 'sis', 'si'], sept: ['set', 'cette', 'cet'], huit: ['wheat', 'weet', 'oui'], neuf: ['nef', 'neuve'], dix: ['dis', 'dit', 'disc'],
+        bleu: ['bleue', 'bleus', 'blue'], vert: ['verre', 'vers', 'ver'], rose: ['roses'], noir: ['noire', 'noirs'], blanc: ['blanche'] },
+};
+// Banderas dibujadas (los emojis de bandera no se ven en todos los equipos). Se recortan en círculo.
+const FLAG_SVG = {
+  es: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice"><rect width="30" height="30" fill="#c60b1e"/><rect y="7.5" width="30" height="15" fill="#ffc400"/></svg>',
+  en: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice">' +
+      Array.from({ length: 13 }, (_, i) => `<rect y="${(i * 30 / 13).toFixed(2)}" width="30" height="${(30 / 13 + .05).toFixed(2)}" fill="${i % 2 ? '#fff' : '#b22234'}"/>`).join('') +
+      '<rect width="15" height="16.2" fill="#3c3b6e"/>' +
+      [[3, 3], [7.5, 3], [12, 3], [5.2, 6.3], [9.8, 6.3], [3, 9.6], [7.5, 9.6], [12, 9.6], [5.2, 12.9], [9.8, 12.9]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#fff"/>`).join('') + '</svg>',
+  fr: '<svg viewBox="0 0 30 30" preserveAspectRatio="xMidYMid slice"><rect width="10" height="30" fill="#0055a4"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ef4135"/></svg>',
+};
+const LANG_NAME = { en: 'inglés', fr: 'francés', es: 'español' };
+const SR_LANG = { en: 'en-US', fr: 'fr-FR', es: 'es-MX' };
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+// [animal, emoji, artículo, sonido]
+const FARM = [
+  ['vaca', '🐮', 'la', '¡Muuuuuu!'], ['perro', '🐶', 'el', '¡Guau, guau!'], ['gato', '🐱', 'el', '¡Miaaau!'],
+  ['pato', '🦆', 'el', '¡Cuac, cuac!'], ['oveja', '🐑', 'la', '¡Beeeee!'], ['cerdito', '🐷', 'el', '¡Oinc, oinc!'],
+  ['gallo', '🐓', 'el', '¡Kikirikí!'], ['león', '🦁', 'el', '¡Grrrrrr!'], ['caballo', '🐴', 'el', '¡Iiiiiiih!'],
+  ['sapo', '🐸', 'el', '¡Croac, croac!'], ['pollito', '🐤', 'el', '¡Pío, pío!'], ['lobo', '🐺', 'el', '¡Auuuuuuu!'],
+  ['búho', '🦉', 'el', '¡Uuuh, uuuh!'], ['abeja', '🐝', 'la', '¡Bzzzzzz!'], ['serpiente', '🐍', 'la', '¡Ssssss!'],
+  ['mono', '🐵', 'el', '¡Uh, uh, ah, ah!'], ['elefante', '🐘', 'el', '¡Pruuuuu!'], ['burro', '🫏', 'el', '¡I-aah, i-aah!'],
+];
+
+/* ================= ilustraciones =================
+   Emoji -> archivo en img/. Lo que no esté aquí se sigue viendo como emoji.
+   Para el abecedario: agregar 'A': 'letras/a-aguila' en LETTER_ART. */
+const ART = {
+  '🐝': 'animales/abeja', '🦉': 'animales/buho', '🐴': 'animales/caballo', '🐶': 'animales/perro', '🐺': 'animales/lobo',
+  '🐷': 'animales/cerdito', '🐑': 'animales/oveja', '🐤': 'animales/pollito', '🐓': 'animales/gallo', '🐍': 'animales/serpiente',
+  '🍎': 'contar/manzana', '⭐': 'contar/estrella', '🐟': 'contar/pez', '🚗': 'contar/carro', '🎈': 'contar/globo',
+  '🐥': 'contar/pollito', '🍓': 'contar/fresa', '⚽': 'contar/pelota', '🐞': 'contar/mariquita', '🌸': 'contar/flor',
+  '🦋': 'contar/mariposa', '🍌': 'contar/platano',
+  // animales del abecedario que también salen en el juego de sonidos
+  '🐱': 'letras/g-gato', '🦁': 'letras/l-leon', '🐵': 'letras/m-mono', '🐘': 'letras/e-elefante',
+  '🫏': 'letras/b-burro', '🐮': 'letras/v-vaca', '🦆': 'letras/p-pato', '🐸': 'letras/s-sapo',
+};
+// assets.js dice qué imágenes existen; las que falten se ven como emoji.
+const HAVE = new Set(window.ASSETS || []);
+const has = path => !window.ASSETS || HAVE.has(`./img/${path}.webp`);
+for (const k in ART) if (!has(ART[k])) delete ART[k];
+// letra -> archivo, p.ej. 'Ñ' -> 'letras/n2-nandu', 'A' -> 'letras/a-aguila'
+const LETTER_ART = {};
+for (const L of LETTERS) {
+  const path = `letras/${L[0] === 'Ñ' ? 'n2' : L[0].toLowerCase()}-${norm(L[2]).replace(/ /g, '-')}`;
+  if (has(path)) LETTER_ART[L[0]] = path;
+}
+/* ================= sonidos reales de animales =================
+   sounds/<animal>.mp3. Al cargarlo: se quita el silencio del inicio, se iguala
+   el volumen y se corta a unos segundos con un final suave. */
+const SND_ALIAS = { caballo: 'yegua', cerdito: 'cerdo' };
+const SND = {};
+let sndNow = null;
+function hasSound(name) { name = SND_ALIAS[name] || name; return HAVE.has(`./sounds/${name}.mp3`) ? name : null; }
+function loadSound(name) {
+  const n = hasSound(name);
+  if (!n) return Promise.resolve(null);
+  if (!SND[n]) SND[n] = (async () => {
+    try {
+      const a = ac();
+      const data = await (await fetch(`./sounds/${n}.mp3`)).arrayBuffer();
+      const buf = await a.decodeAudioData(data);
+      let peak = 0; const ch = buf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) { const v = Math.abs(ch[i]); if (v > peak) peak = v; }
+      let s = 0; const th = peak * .06;
+      while (s < ch.length && Math.abs(ch[s]) < th) s++;
+      return { buf, start: Math.max(0, s / buf.sampleRate - .03), gain: Math.min(5, .85 / (peak || 1)) };
+    } catch (e) { return null; }
+  })();
+  return SND[n];
+}
+function stopSound() { if (sndNow) { try { sndNow.stop(); } catch (e) {} sndNow = null; } }
+async function playSound(name, max = 3) {
+  const s = await loadSound(name);
+  if (!s) return false;
+  stopSound();
+  const a = ac(), src = a.createBufferSource(), g = a.createGain(), t = a.currentTime;
+  const dur = Math.min(max, s.buf.duration - s.start);
+  src.buffer = s.buf;
+  g.gain.setValueAtTime(s.gain, t);
+  g.gain.setValueAtTime(s.gain, t + Math.max(0, dur - .4));
+  g.gain.linearRampToValueAtTime(.0001, t + dur);
+  src.connect(g).connect(a.destination);
+  src.start(t, s.start, dur);
+  sndNow = src;
+  return new Promise(r => { src.onended = () => { if (sndNow === src) sndNow = null; r(true); }; });
+}
+
+function icon(path) { return h('img', { class: 'art', src: `img/${path}.webp`, alt: '', draggable: 'false' }); }
+function art(emoji, path = ART[emoji]) {
+  if (!path) return h('span', { class: 'emo' }, emoji);
+  const im = icon(path);
+  im.addEventListener('error', () => im.replaceWith(h('span', { class: 'emo' }, emoji)), { once: true });
+  return im;
+}
+function imgBtn(cls, path, label) {
+  return h('button', { class: cls + ' imgbtn', 'aria-label': label || '' }, icon(path));
+}
+
+/* Tablets viejas no tienen los emojis más nuevos: los cambiamos por uno parecido. */
+(function emojiFallbacks() {
+  const FB = { '🫏': '🐴', '🦭': '🐳', '🪲': '🐞', '🦫': '🐹' };
+  const c = document.createElement('canvas'); c.width = c.height = 40;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  const pix = e => { g.clearRect(0, 0, 40, 40); g.font = '32px sans-serif'; g.textBaseline = 'top'; g.fillText(e, 2, 2); return g.getImageData(0, 0, 40, 40).data.join(); };
+  const tofu = pix('\u{1FFFE}');
+  const fix = e => (FB[e] && !ART[e] && pix(e) === tofu) ? FB[e] : e;
+  LETTERS.forEach(L => L[3] = fix(L[3]));
+  FARM.forEach(A => A[1] = fix(A[1]));
+})();
+
+/* ================= navegación ================= */
+let cleanup = null;
+const GAMES = {
+  letras:   { icon: '🔤', name: 'Letras',   run: gameLetters },
+  figuras:  { icon: '⭐', name: 'Figuras',  run: gameShapes },
+  colores:  { icon: '🎈', name: 'Colores',  run: gameColors },
+  numeros:  { icon: '🔢', name: 'Números',  run: gameNumbers },
+  idiomas:  { icon: '🌍', name: 'Idiomas',  run: gameLangs },
+  animales: { icon: '🐮', name: 'Animales', run: gameAnimals },
+};
+function stopGame() { if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; } hush(); stopSound(); }
+function openGame(id) {
+  const g = GAMES[id]; stopGame();
+  $('#home').classList.remove('on'); $('#game').classList.add('on');
+  $('#gameTitle').replaceChildren(icon('menu/' + id));
+  const bar = $('#barExtra'); bar.innerHTML = '';
+  const st = $('#stage'); st.innerHTML = ''; st.className = 'stage stage-' + id;
+  history.pushState({ g: id }, '');
+  cleanup = g.run(st, bar) || null;
+}
+function showHome() {
+  stopGame();
+  $('#stage').innerHTML = '';
+  $('#game').classList.remove('on'); $('#home').classList.add('on');
+}
+document.querySelectorAll('.planet').forEach(p => p.addEventListener('click', () => {
+  SFX.tap(); openGame(p.dataset.game); say(GAMES[p.dataset.game].name);
+}));
+$('#homeBtn').addEventListener('click', () => { SFX.tap(); history.back(); });
+// el botón "atrás" de Android vuelve al menú en vez de cerrar la app
+addEventListener('popstate', () => {
+  if ($('#game').classList.contains('on')) showHome();
+  else history.pushState({ trap: 1 }, '');
+});
+
+function chips(bar, defs, onPick) {
+  const btns = defs.map(([key, label]) => {
+    const b = h('button', { class: 'chip' + (typeof label === 'string' ? '' : ' imgbtn') }, label);
+    b.addEventListener('click', () => { SFX.tap(); set(key); onPick(key); });
+    bar.append(b); return [key, b];
+  });
+  function set(key) { for (const [k, b] of btns) b.classList.toggle('on', k === key); }
+  return set;
+}
+
+/* ================= 1. LETRAS ================= */
+function gameLetters(st, bar) {
+  let alive = true, mode;
+  const setChip = chips(bar, [['explore', icon('ui/explorar')], ['find', icon('ui/buscar')]], m => setMode(m));
+  const pic = L => art(L[3], LETTER_ART[L[0]] || null);
+  const ask = T => `¿Dónde está ${T[4]} ${T[2]}?`;
+  const thatIs = T => `${T[4] === 'la' ? 'Esa' : 'Ese'} es ${T[4]} ${T[2]}.`;
+  function card(L, big) {
+    const i = LETTERS.indexOf(L);
+    return h('button', { class: 'lcard' + (big ? ' big' : ''), style: `--c:${CARD_COLORS[i % 4]}` },
+      h('span', { class: 'll' }, L[0]), h('span', { class: 'le' }, pic(L)), h('span', { class: 'lw' }, L[2]));
+  }
+  function setMode(m) { zoomSeq++; stopSound(); hush(); mode = m; setChip(m); st.innerHTML = ''; m === 'explore' ? explore() : find(); }
+  function explore() {
+    const g = h('div', { class: 'lgrid' });
+    LETTERS.forEach(L => { const c = card(L); c.addEventListener('click', () => { SFX.tap(); zoom(L); }); g.append(c); });
+    st.append(g);
+  }
+  let zoomSeq = 0;   // cada tarjeta nueva corta el sonido de la anterior
+  function zoom(L) {
+    const my = ++zoomSeq;
+    stopSound();
+    const i = LETTERS.indexOf(L);
+    const ov = h('div', { class: 'zoom', style: `--c:${CARD_COLORS[i % 4]}` },
+      h('div', { class: 'zc' }, h('div', { class: 'zl' }, L[0] + ' ' + L[0].toLowerCase()), h('div', { class: 'ze' }, pic(L)), h('div', { class: 'zw' }, L[2])));
+    const close = () => { ov.remove(); if (my === zoomSeq) { stopSound(); hush(); } };
+    ov.addEventListener('click', close);
+    st.append(ov);
+    const name = norm(L[2]);
+    (async () => {
+      await say(`${L[1]}, de ${L[2]}`);
+      if (alive && my === zoomSeq && ov.isConnected && await playSound(name, 2.5)) setTimeout(() => ov.remove(), 600);
+    })();
+    setTimeout(() => ov.remove(), hasSound(name) ? 7000 : 3800);
+  }
+  function find() {
+    const opts = shuffle(LETTERS).slice(0, 3), target = rand(opts);
+    const row = h('div', { class: 'frow' });
+    const q = imgBtn('ask', 'ui/bocina', 'Escuchar');
+    q.addEventListener('click', () => say(ask(target)));
+    opts.forEach(L => {
+      const c = card(L, true);
+      c.addEventListener('click', async () => {
+        if (L === target) {
+          row.style.pointerEvents = 'none'; c.classList.add('right');
+          await celebrate(`¡${cap(L[2])}!`);
+          if (alive && mode === 'find') { st.innerHTML = ''; find(); }
+        } else {
+          SFX.soft(); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+          sayList([[pick(ENCOURAGE), 'es'], [thatIs(L), 'es'], [ask(target), 'es']]);
+        }
+      });
+      row.append(c);
+    });
+    st.append(q, row);
+    say(ask(target));
+  }
+  setMode('explore');
+  return () => { alive = false; };
+}
+
+/* ================= 2. FIGURAS (rompecabezas) ================= */
+function gameShapes(st) {
+  let alive = true, level = 3;
+  function round() {
+    st.innerHTML = '';
+    const pick = shuffle(SHAPES).slice(0, level);
+    const board = h('div', { class: 'board' }), tray = h('div', { class: 'tray' });
+    let left = pick.length;
+    pick.forEach(s => { const sl = h('div', { class: 'slot', html: svgShape(s, true) }); sl._s = s; board.append(sl); });
+    shuffle(pick).forEach(s => { const p = h('div', { class: 'piece', html: svgShape(s) }); tray.append(p); drag(p, s); });
+    st.append(board, tray);
+    say(level === 3 ? '¡Pon cada figura en su lugar!' : '¡Otra vez!');
+
+    function drag(p, s) {
+      let sx = 0, sy = 0, id = null;
+      p.addEventListener('pointerdown', e => {
+        if (p.classList.contains('done') || id !== null) return;
+        id = e.pointerId; p.setPointerCapture(id);
+        sx = e.clientX; sy = e.clientY;
+        p.classList.add('drag'); p.style.transition = 'none';
+        p.style.transform = 'scale(1.15)';
+        SFX.tap(); say(cap(s.es));
+      });
+      p.addEventListener('pointermove', e => {
+        if (e.pointerId !== id) return;
+        p.style.transform = `translate(${e.clientX - sx}px,${e.clientY - sy}px) scale(1.15)`;
+      });
+      const end = e => {
+        if (e.pointerId !== id) return;
+        id = null; p.classList.remove('drag');
+        const r = p.getBoundingClientRect(), pcx = r.left + r.width / 2, pcy = r.top + r.height / 2;
+        const slot = [...board.children].find(sl => {
+          const q = sl.getBoundingClientRect();
+          return Math.hypot(q.left + q.width / 2 - pcx, q.top + q.height / 2 - pcy) < q.width * .65;
+        });
+        if (slot && slot._s === s && !slot.classList.contains('filled')) {
+          slot.classList.add('filled'); slot.innerHTML = svgShape(s);
+          p.classList.add('done'); p.style.transform = '';
+          SFX.snap(); confetti(25, pcx, pcy, [s.c, '#fff', '#ffd43b'], 30, 8);
+          sayList([[`¡${cap(s.es)}!`, 'es'], [s.en, 'en']]);
+          if (--left === 0) setTimeout(async () => {
+            if (!alive) return;
+            await celebrate();
+            level = Math.min(6, level + 1);
+            if (alive) round();
+          }, 1400);
+        } else {
+          if (slot) { SFX.soft(); say(pick(ENCOURAGE)); }
+          p.style.transition = 'transform .4s cubic-bezier(.3,1.5,.5,1)';
+          p.style.transform = '';
+        }
+      };
+      p.addEventListener('pointerup', end);
+      p.addEventListener('pointercancel', end);
+    }
+  }
+  round();
+  return () => { alive = false; };
+}
+
+/* ================= 3. COLORES (globos) ================= */
+function gameColors(st, bar) {
+  let alive = true, raf = 0, target = null, popped = 0, balloons = [], waiting = false;
+  // Cada acierto acelera todos los globos un poquito (hasta 2.5 veces). Vuelve a empezar al salir del juego.
+  let speed = 1;
+  const SPEED_STEP = 1.07, SPEED_MAX = 2.5;
+  const POOL = COLORS.slice(0, 8);
+  const sw = h('button', { class: 'swatch', 'aria-label': 'Color' });
+  sw.addEventListener('click', () => prompt());
+  bar.append(sw);
+  const field = h('div', { class: 'field' });
+  st.append(field);
+
+  function prompt() { say(`¡Toca los globos ${target.pl}!`); }
+  function newTarget() {
+    target = rand(POOL.filter(c => c !== target)); popped = 0; waiting = false;
+    sw.style.background = target.hex; prompt();
+  }
+  function spawn(y) {
+    const W = field.clientWidth, H = field.clientHeight;
+    const hasTarget = balloons.some(o => o.c === target);
+    const c = (!hasTarget || Math.random() < .45) ? target : rand(POOL);
+    const size = Math.max(80, Math.min(W, H) * .2);
+    const b = h('div', { class: 'balloon', style: `--c:${c.hex};width:${size}px;height:${size * 1.2}px` });
+    // hilo que ondea: la parte de arriba casi quieta, la de abajo se mueve más
+    const dur = (1.4 + Math.random() * .8).toFixed(2), off = (-Math.random() * 2).toFixed(2);
+    const W1 = 'M10 0 C6 18 15 32 10 50 C5 68 16 82 9 100', W2 = 'M10 0 C14 18 5 32 10 50 C15 68 3 82 12 100';
+    b.append(h('i', { class: 'string', html:
+      `<svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="${W1}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke">` +
+      `<animate attributeName="d" dur="${dur}s" begin="${off}s" repeatCount="indefinite" values="${W1};${W2};${W1}" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></svg>` }));
+    const o = { el: b, c, size, x: Math.random() * (W - size), y: y ?? H + 10, v: H / (8 + Math.random() * 4) / 1000, wob: Math.random() * 6.28 };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); hit(o); });
+    field.append(b); balloons.push(o);
+  }
+  function hit(o) {
+    if (o.dead) return;
+    if (o.c === target) {
+      o.dead = true; SFX.pop();
+      speed = Math.min(SPEED_MAX, speed * SPEED_STEP);
+      const r = o.el.getBoundingClientRect();
+      confetti(30, r.left + r.width / 2, r.top + r.height / 2, [o.c.hex, '#fff'], 20, 10);
+      o.el.remove();
+      if (waiting) return;
+      popped++;
+      if (popped >= 5) { waiting = true; setTimeout(async () => { await celebrate(); if (alive) newTarget(); }, 300); }
+      else say(`¡${cap(o.c.es)}!`, 'es', { rate: 1 });
+    } else {
+      SFX.soft(); o.el.classList.remove('shake'); void o.el.offsetWidth; o.el.classList.add('shake');
+      sayList([[pick(ENCOURAGE), 'es'], [`Ese es ${o.c.es}.`, 'es']]);
+    }
+  }
+  let last = performance.now(), acc = 0;
+  function loop(t) {
+    const dt = Math.min(50, t - last); last = t; acc += dt;
+    if (acc > 1000 / speed) { acc = 0; if (balloons.length < 9) spawn(); }
+    balloons = balloons.filter(o => {
+      if (o.dead) return false;
+      o.y -= o.v * speed * dt; o.wob += dt * .003 * speed;
+      if (o.y < -o.size * 1.8) { o.el.remove(); return false; }
+      o.el.style.transform = `translate(${o.x + Math.sin(o.wob) * 14}px,${o.y}px)`;
+      return true;
+    });
+    raf = requestAnimationFrame(loop);
+  }
+  newTarget();
+  const H = field.clientHeight;
+  [.25, .55, .8].forEach(f => spawn(H * f));
+  raf = requestAnimationFrame(loop);
+  return () => { alive = false; cancelAnimationFrame(raf); };
+}
+
+/* ================= 4. NÚMEROS ================= */
+function gameNumbers(st, bar) {
+  let alive = true, mode, max = 3;
+  // Botón voz sí/no para el piano: así Miguel puede tocar solo las notas. Se recuerda en esta tablet.
+  let pianoVoice = true;
+  try { pianoVoice = localStorage.getItem('pianoVoice') !== 'off'; } catch (e) {}
+  const voiceBtn = imgBtn('chip voice-toggle', 'ui/bocina', 'Voz de los números');
+  const paintVoice = () => { voiceBtn.classList.toggle('on', pianoVoice); voiceBtn.classList.toggle('muted', !pianoVoice); };
+  voiceBtn.addEventListener('click', () => {
+    pianoVoice = !pianoVoice; paintVoice(); SFX.tap(); hush();
+    try { localStorage.setItem('pianoVoice', pianoVoice ? 'on' : 'off'); } catch (e) {}
+  });
+  paintVoice();
+  bar.append(voiceBtn);
+  const setChip = chips(bar, [['piano', icon('ui/piano')], ['count', icon('ui/contar')]], m => setMode(m));
+  function setMode(m) {
+    mode = m; setChip(m); st.innerHTML = '';
+    voiceBtn.style.display = m === 'piano' ? '' : 'none';
+    m === 'piano' ? piano() : count();
+  }
+  function piano() {
+    const row = h('div', { class: 'piano' });
+    for (let i = 0; i < 10; i++) {
+      const k = h('button', { class: 'key', style: `--c:${KEY_COLORS[i]}` },
+        h('small', {}, NOTE_NAMES[i]), h('b', {}, String(i + 1)), h('span', {}, NUM.es[i]));
+      k.addEventListener('pointerdown', () => { note(i); if (pianoVoice) say(NUM.es[i], 'es', { rate: 1 }); });
+      row.append(k);
+    }
+    st.append(row);
+  }
+  function count() {
+    st.innerHTML = '';
+    const N = 1 + Math.floor(Math.random() * max);
+    const em = rand(['🍎', '⭐', '🐟', '🚗', '🎈', '🐥', '🍓', '⚽', '🐞', '🌸', '🦋', '🍌']);
+    let c = 0;
+    const big = h('div', { class: 'bignum' }, ''), wrap = h('div', { class: 'count' });
+    for (let i = 0; i < N; i++) {
+      const it = h('button', { class: 'citem' }, art(em));
+      it.addEventListener('pointerdown', () => {
+        if (it.dataset.n) return;
+        it.dataset.n = ++c; it.append(h('i', {}, String(c))); it.classList.add('counted');
+        note(c - 1); big.textContent = c; say(NUM.es[c - 1], 'es', { rate: 1 });
+        if (c === N) setTimeout(async () => {
+          if (!alive) return;
+          await celebrate(N === 1 ? '¡Es uno!' : `¡Son ${NUM.es[N - 1]}!`);
+          max = Math.min(10, max + 1);
+          if (alive && mode === 'count') count();
+        }, 700);
+      });
+      wrap.append(it);
+    }
+    st.append(big, wrap);
+    say('¡Vamos a contar! Toca cada uno.');
+  }
+  setMode('piano');
+  return () => { alive = false; };
+}
+
+/* ================= 5. IDIOMAS ================= */
+function gameLangs(st, bar) {
+  let alive = true, lang = 'en', cat = 'num', busy = false, rec = null;
+  const flags = {};
+  for (const L of ['es', 'en', 'fr']) {
+    const f = h('button', { class: 'flag' + (L === lang ? ' on' : ''), html: FLAG_SVG[L], 'aria-label': LANG_NAME[L] });
+    f.addEventListener('click', () => {
+      lang = L; for (const k in flags) flags[k].classList.toggle('on', k === L);
+      SFX.tap(); say(L === 'es' ? 'Español' : L === 'en' ? 'English' : 'Français', L); render();
+    });
+    flags[L] = f; bar.append(f);
+  }
+  const catBtn = imgBtn('chip on', 'ui/paleta', 'Colores o números');
+  catBtn.addEventListener('click', () => { cat = cat === 'num' ? 'col' : 'num'; catBtn.replaceChildren(icon(cat === 'num' ? 'ui/paleta' : 'menu/numeros')); SFX.tap(); render(); });
+  bar.append(catBtn);
+
+  const grid = h('div', { class: 'wgrid' });
+  const mic = imgBtn('micbtn', 'ui/microfono', 'Reto');
+  const hint = h('div', { class: 'hint' });
+  const foot = h('div', { style: 'display:flex;flex-direction:column;align-items:center;margin-top:3vmin' }, mic, hint);
+  st.append(grid, foot);
+
+  const warn = h('div', { class: 'hint', style: 'margin:0 0 2vmin' });
+  st.prepend(warn);
+  function render() {
+    grid.innerHTML = '';
+    // Si la tablet no tiene voz en ese idioma, la lee con acento de otro idioma.
+    loadVoices();
+    warn.textContent = (!clipFor('1', lang) && VOICES.length && !voiceFor(lang))
+      ? `⚠️ Falta la voz en ${LANG_NAME[lang]}: Ajustes → Idioma → Texto a voz → Motor de Google → Instalar datos de voz → ${cap(LANG_NAME[lang])}.`
+      : '';
+    for (let i = 0; i < 10; i++) {
+      let t;
+      if (cat === 'num') {
+        t = h('button', { class: 'wtile', style: `--c:${KEY_COLORS[i]}` }, h('b', {}, String(i + 1)), h('span', {}, NUM[lang][i]));
+        // Se envía el número ("4") y no la palabra ("quatre"): las voces leen mejor los dígitos.
+        t.addEventListener('click', () => { note(i); say(String(i + 1), lang, { rate: .85 }); bounce(t); });
+      } else {
+        const c = COLORS[i];
+        t = h('button', { class: 'wtile' + (c.light ? ' light' : ''), style: `--c:${c.hex}` }, h('b', {}, icon('ui/paleta')), h('span', {}, c[lang]));
+        t.addEventListener('click', () => { SFX.tap(); say(c[lang], lang, { rate: .85 }); bounce(t); });
+      }
+      grid.append(t);
+    }
+  }
+  function bounce(t) { t.classList.remove('dance'); void t.offsetWidth; t.classList.add('dance'); }
+
+  function updateMic() {
+    const can = !!SR && navigator.onLine;
+    foot.style.display = can ? 'flex' : 'none';
+    hint.textContent = can ? '¡Reto! Responde con tu voz' : '';
+  }
+  addEventListener('online', updateMic); addEventListener('offline', updateMic);
+
+  function listen(srLang) {
+    return new Promise(res => {
+      const out = [];
+      try { rec = new SR(); } catch (e) { return res(out); }
+      rec.lang = srLang; rec.maxAlternatives = 5; rec.interimResults = false; rec.continuous = false;
+      rec.onresult = e => { for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) out.push(e.results[i][j].transcript); };
+      rec.onerror = () => {};
+      rec.onend = () => { rec = null; res(out); };
+      try { rec.start(); } catch (e) { rec = null; res(out); }
+      setTimeout(() => { try { rec && rec.stop(); } catch (e) {} }, 7000);
+    });
+  }
+
+  mic.addEventListener('click', async () => {
+    if (busy) return; busy = true;
+    const L = rand(['en', 'fr']);
+    let word, es, visual, accept, spoken;
+    if (Math.random() < .6) {
+      const i = Math.floor(Math.random() * 10);
+      word = NUM[L][i]; es = NUM.es[i]; accept = [word, String(i + 1)]; spoken = String(i + 1);
+      visual = h('div', { class: 'cnum' }, String(i + 1));
+    } else {
+      const c = rand(COLORS);
+      word = c[L]; es = c.es; accept = [word];
+      visual = h('div', { class: 'csw', style: `background:${c.hex}` });
+    }
+    accept.push(...(ALIAS[L][word] || []));
+    spoken = spoken || word;
+    const micIcon = h('div', { class: 'micbtn imgbtn listening' }, icon('ui/microfono'));
+    const ov = h('div', { class: 'zoom chal' }, h('div', { class: 'zc' }, h('div', { class: 'bigflag', html: FLAG_SVG[L] }), visual, micIcon));
+    st.append(ov);
+    micIcon.style.visibility = 'hidden';
+    await say(`¿Cómo se dice ${es} en ${LANG_NAME[L]}?`);
+    if (!alive) return;
+    micIcon.style.visibility = 'visible';
+    const heard = await listen(SR_LANG[L]);
+    if (!alive) return;
+    micIcon.classList.remove('listening');
+    const ok = heard.some(t => accept.some(w => (' ' + norm(t) + ' ').includes(' ' + norm(w) + ' ')));
+    if (ok) {
+      SFX.good(); confetti();
+      await sayList([[spoken, L], [pick(PRAISE), 'es']]);
+    } else {
+      await sayList([[pick(ENCOURAGE), 'es'], ['Se dice', 'es'], [spoken, L, { rate: .75 }], ['¡Repite conmigo!', 'es'], [spoken, L, { rate: .75 }]]);
+    }
+    await sleep(400);
+    ov.remove(); busy = false;
+  });
+
+  render(); updateMic();
+  return () => {
+    alive = false;
+    removeEventListener('online', updateMic); removeEventListener('offline', updateMic);
+    try { rec && rec.abort(); } catch (e) {}
+  };
+}
+
+/* ================= 6. ANIMALES (con micrófono) ================= */
+let micGranted = false;
+function gameAnimals(st) {
+  let alive = true, idx = 0, mic = null, raf = 0, order = shuffle(FARM);
+  const bubble = h('div', { class: 'bubble' });
+  const ani = h('button', { class: 'ani' });
+  const micBtn = imgBtn('micbtn', 'ui/microfono', 'Micrófono');
+  const next = imgBtn('nextbtn', 'ui/siguiente', 'Siguiente');
+  const meter = h('div', { class: 'meter' }, h('i'));
+  const canMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && isSecureContext;
+  if (!canMic) micBtn.classList.add('off');
+  st.append(h('div', { class: 'farm' }, bubble, ani, meter, h('div', { class: 'controls' }, micBtn, next)));
+
+  const cur = () => order[idx % order.length];
+  // "turno": sube cada vez que cambia el animal o Miguel toca algo. Lo que quedó
+  // pendiente de un turno anterior (felicitación, micrófono) ya no suena.
+  let turn = 0;
+  const still = my => alive && my === turn;
+  function quiet() { stopMic(); stopSound(); hush(); }
+  async function show() {
+    const my = ++turn;
+    quiet();
+    const A = cur();
+    ani.replaceChildren(art(A[1])); ani.classList.remove('pop-in', 'dance'); void ani.offsetWidth; ani.classList.add('pop-in');
+    bubble.classList.remove('show');
+    await say(`¿Cómo hace ${A[2]} ${A[0]}?`);
+    if (still(my) && micGranted) startMic();
+  }
+  function sound(A) {
+    bubble.textContent = A[3]; bubble.classList.remove('show'); void bubble.offsetWidth; bubble.classList.add('show');
+    ani.classList.remove('dance'); void ani.offsetWidth; ani.classList.add('dance');
+    hush();
+    const my = turn;
+    return playSound(norm(A[0])).then(ok => ok || !still(my) || say(A[3], 'es', { pitch: 1.5, rate: .8 }));
+  }
+  order.forEach(A => loadSound(norm(A[0])));  // se preparan antes de que los toque
+  ani.addEventListener('click', () => { turn++; quiet(); sound(cur()); });
+  next.addEventListener('click', () => { SFX.tap(); idx++; show(); });
+  micBtn.addEventListener('click', () => { if (mic) stopMic(); else { turn++; startMic(); } });
+
+  async function startMic() {
+    if (mic || !canMic) { if (!canMic) say('Toca el animal para escucharlo.'); return; }
+    hush(); stopSound();   // que el micrófono no escuche el sonido del animal
+    const my = turn;
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } }); }
+    catch (e) { micBtn.classList.add('off'); say('Toca el animal para escucharlo.'); return; }
+    if (!still(my) || mic) { stream.getTracks().forEach(t => t.stop()); return; }
+    micGranted = true;
+    const a = ac(), src = a.createMediaStreamSource(stream), an = a.createAnalyser();
+    an.fftSize = 1024; src.connect(an);
+    mic = { stream, src };
+    micBtn.classList.add('listening');
+    const buf = new Float32Array(an.fftSize), t0 = performance.now();
+    let base = 0.01, loud = 0;
+    const tick = () => {
+      if (!mic) return;
+      an.getFloatTimeDomainData(buf);
+      let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+      const rms = Math.sqrt(s / buf.length), el = performance.now() - t0;
+      if (el < 350) base = Math.max(base, rms);           // ruido del cuarto
+      else {
+        const th = Math.max(.04, base * 2.5);
+        const lvl = Math.min(1, rms / (th * 2));
+        ani.style.transform = `scale(${1 + lvl * .45})`;
+        meter.firstChild.style.width = (lvl * 100) + '%';
+        loud = rms > th ? loud + 1 : Math.max(0, loud - .5);
+        if (loud > 14) { success(); return; }              // ~¼ de segundo de sonido
+        if (el > 10000) { stopMic(); say('¡Inténtalo otra vez! Toca el micrófono.'); return; }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function stopMic() {
+    cancelAnimationFrame(raf);
+    if (mic) { mic.stream.getTracks().forEach(t => t.stop()); try { mic.src.disconnect(); } catch (e) {} mic = null; }
+    micBtn.classList.remove('listening'); ani.style.transform = ''; meter.firstChild.style.width = '0';
+  }
+  async function success() {
+    stopMic();
+    const my = turn, A = cur();
+    SFX.good(); confetti();
+    await sound(A);
+    if (!still(my)) return;
+    await say(pick(PRAISE));
+    if (!still(my)) return;
+    await sleep(500);
+    if (still(my)) { idx++; show(); }
+  }
+  show();
+  return () => { alive = false; stopMic(); };
+}
+
+/* ================= arranque ================= */
+(function sky() {
+  const s = $('#sky');
+  for (let i = 0; i < 50; i++) {
+    const z = Math.random() * 3 + 2;
+    s.append(h('i', { style: `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-delay:${Math.random() * 3}s` }));
+  }
+})();
+$('#startBtn').addEventListener('click', () => {
+  ac(); SFX.good();
+  const de = document.documentElement;
+  if (de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(() => {});
+  $('#start').remove();
+  history.replaceState({ root: 1 }, ''); history.pushState({ trap: 1 }, '');
+  say('¡Hola, Miguel! ¡Vamos a jugar!');
+});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
