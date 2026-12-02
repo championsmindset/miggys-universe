@@ -137,6 +137,14 @@ button:active{transform:scale(.93)}
 .lcard.big .ll{font-size:9vmin}
 .lcard.big .le{font-size:15vmin}
 .lcard.big .lw{font-size:4vmin}
+/* El animal y los textos crecen con la tarjeta (en el iPhone acostado las tarjetas son anchas y el animal se veía chiquito) */
+@supports (container-type:inline-size){
+  .lcard{container-type:inline-size}
+  .lcard .ll,.lcard.big .ll{font-size:17cqw;top:3cqw;left:7cqw}
+  .lcard .le,.lcard.big .le{font-size:42cqw;margin-top:4cqw;line-height:1}
+  .lcard .le .art{width:66cqw;height:66cqw;margin-top:-2cqw}
+  .lcard .lw,.lcard.big .lw{font-size:10.5cqw;padding:.3cqw 5cqw;margin-top:1cqw;border-radius:6cqw}
+}
 .lcard.right{box-shadow:0 .9vmin 0 rgba(0,0,0,.25),0 0 0 1.2vmin #ffd43b;animation:dance .9s}
 .ask{font-size:9vmin;background:rgba(255,255,255,.18);border-radius:50%;width:16vmin;height:16vmin;margin-bottom:4vmin}
 
