@@ -135,6 +135,8 @@ button:active{transform:scale(.93)}
 .lcard .le{font-size:8vmin;margin-top:2vmin}
 .lcard .le .art{width:1.35em;height:1.35em;margin-top:-1vmin;filter:drop-shadow(0 .5vmin .4vmin rgba(0,0,0,.25))}
 .lcard .lw{font-size:2.4vmin;background:rgba(255,255,255,.9);color:var(--ink);border-radius:2vmin;padding:.2vmin 1.4vmin;margin-top:.4vmin}
+.lgrid.fit{overflow:hidden;align-content:center;justify-content:center;padding:0}
+.bar-ask{position:absolute;left:50%;top:50%;translate:-50% -50%;width:13vmin;height:13vmin;margin:0}
 .frow{display:flex;gap:5vmin;justify-content:center;flex-wrap:wrap}
 .lcard.big{width:min(30vmin,260px)}
 .lcard.big .ll{font-size:9vmin}
@@ -797,11 +799,53 @@ function gameLetters(st, bar) {
     return h('button', { class: 'lcard' + (big ? ' big' : ''), style: `--c:${CARD_COLORS[i % 4]}` },
       h('span', { class: 'll' }, L[0]), h('span', { class: 'le' }, pic(L)), h('span', { class: 'lw' }, L[2]));
   }
-  function setMode(m) { zoomSeq++; stopSound(); hush(); mode = m; setChip(m); st.innerHTML = ''; m === 'explore' ? explore() : find(); }
-  function explore() {
-    const g = h('div', { class: 'lgrid' });
-    LETTERS.forEach(L => { const c = card(L); c.addEventListener('click', () => { SFX.tap(); zoom(L); }); g.append(c); });
-    st.append(g);
+  // Botón para repetir la pregunta (solo en modo "buscar"), centrado arriba
+  const askBtn = imgBtn('ask bar-ask', 'ui/bocina', 'Escuchar');
+  askBtn.addEventListener('click', () => { if (target) say(ask(target)); });
+  bar.append(askBtn);
+  let target = null, busy = false;
+  function setMode(m) {
+    zoomSeq++; stopSound(); hush(); mode = m; setChip(m); st.innerHTML = ''; busy = false; target = null;
+    askBtn.style.visibility = m === 'find' ? 'visible' : 'hidden';
+    board(m === 'explore' ? (L => { SFX.tap(); zoom(L); }) : tapFind);
+    if (m === 'find') nextQuestion();
+  }
+  // El tablero completo (27 tarjetas) siempre cabe en la pantalla, sin tener que bajar.
+  let grid = null;
+  const ro = new ResizeObserver(() => fitGrid());
+  ro.observe(st);
+  function board(onTap) {
+    grid = h('div', { class: 'lgrid fit' });
+    LETTERS.forEach(L => { const c = card(L); c.addEventListener('click', () => onTap(L, c)); grid.append(c); });
+    st.append(grid); fitGrid();
+  }
+  function fitGrid() {
+    if (!grid) return;
+    const cs = getComputedStyle(st), gap = Math.min(innerWidth, innerHeight) * .016;
+    const W = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const H = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    let best = 0, cols = 1;
+    for (let c = 1; c <= LETTERS.length; c++) {
+      const r = Math.ceil(LETTERS.length / c);
+      const s = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r);
+      if (s > best) { best = s; cols = c; }
+    }
+    grid.style.gap = gap + 'px';
+    grid.style.gridTemplateColumns = `repeat(${cols}, ${Math.floor(best)}px)`;
+  }
+  // ---- buscar: pregunta en el mismo tablero ----
+  function nextQuestion() { target = pick(LETTERS); say(ask(target)); }
+  async function tapFind(L, c) {
+    if (busy || !target) return;
+    if (L === target) {
+      busy = true; c.classList.add('right');
+      await celebrate(`¡${cap(L[2])}!`);
+      c.classList.remove('right');
+      if (alive && mode === 'find') { busy = false; nextQuestion(); }
+    } else {
+      SFX.soft(); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      sayList([[pick(ENCOURAGE), 'es'], [thatIs(L), 'es'], [ask(target), 'es']]);
+    }
   }
   let zoomSeq = 0;   // cada tarjeta nueva corta el sonido de la anterior
   function zoom(L) {
@@ -820,30 +864,8 @@ function gameLetters(st, bar) {
     })();
     setTimeout(() => ov.remove(), hasSound(name) ? 7000 : 3800);
   }
-  function find() {
-    const opts = shuffle(LETTERS).slice(0, 3), target = rand(opts);
-    const row = h('div', { class: 'frow' });
-    const q = imgBtn('ask', 'ui/bocina', 'Escuchar');
-    q.addEventListener('click', () => say(ask(target)));
-    opts.forEach(L => {
-      const c = card(L, true);
-      c.addEventListener('click', async () => {
-        if (L === target) {
-          row.style.pointerEvents = 'none'; c.classList.add('right');
-          await celebrate(`¡${cap(L[2])}!`);
-          if (alive && mode === 'find') { st.innerHTML = ''; find(); }
-        } else {
-          SFX.soft(); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
-          sayList([[pick(ENCOURAGE), 'es'], [thatIs(L), 'es'], [ask(target), 'es']]);
-        }
-      });
-      row.append(c);
-    });
-    st.append(q, row);
-    say(ask(target));
-  }
   setMode('explore');
-  return () => { alive = false; };
+  return () => { alive = false; ro.disconnect(); };
 }
 
 /* ================= 2. FIGURAS (rompecabezas) ================= */
