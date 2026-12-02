@@ -1,4 +1,4 @@
-# Ilustraciones para Miggy's Universe
+﻿# Ilustraciones para Miggy's Universe
 
 Cómo usar esta lista:
 - Copia el prompt de cada ilustración en tu generador de imágenes (ChatGPT, Midjourney, Ideogram, Leonardo…). Si tu herramienta acepta imágenes de referencia, adjunta la imagen de estilo para que todas salgan iguales.
@@ -7,7 +7,7 @@ Cómo usar esta lista:
 - No hace falta hacerlas todas de una vez: empieza por el menú y los animales. Lo que falte sigue usando el emoji.
 - Las figuras (estrella, corazón…), los colores de los globos y los números ya son dibujos propios del juego, así que no necesitan ilustración.
 
-**Total: 66 ilustraciones.**
+**Total: 67 ilustraciones.**
 
 ## 0. Prompt inicial (pégalo primero, junto con la imagen de estilo)
 ```
@@ -26,7 +26,7 @@ STYLE GUIDE
 Simple, instantly recognizable shapes that a 2-year-old can identify at a glance. Reply only with the image. Confirm you understand and wait for my first description.
 ```
 
-## 1. Botones del menú (planetas) (6)
+## 1. Botones del menú (planetas) (7)
 Los 6 botones redondos grandes de la pantalla principal.
 
 **Planeta Letras** → `img/menu/letras.png`
@@ -57,6 +57,11 @@ round glossy app button icon for a kids game, circular badge with purple gradien
 **Planeta Animales** → `img/menu/animales.png`
 ```
 round glossy app button icon for a kids game, circular badge with lime green gradient, soft inner glow and white rim highlight, a cute 3D cartoon smiling cow face popping out of the center, soft Pixar-like 3D render, chunky rounded shapes, vibrant colors, gentle drop shadow, isolated on a transparent background, no words or captions, square 1024x1024
+```
+
+**Planeta Pizarra** → `img/menu/pizarra.png`
+```
+round glossy app button icon for a kids game, circular badge with warm sunny orange-yellow gradient, soft inner glow and white rim highlight, a cute 3D cartoon small easel holding a white drawing board with a colorful rainbow doodle and a smiling sun scribble on it, with three chunky crayons, red, blue and green, leaning in front, popping out of the center, soft Pixar-like 3D render, chunky rounded shapes, vibrant colors, gentle drop shadow, isolated on a transparent background, no words or captions, square 1024x1024
 ```
 
 ## 2. Abecedario de animales (27)
