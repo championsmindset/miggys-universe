@@ -1,6 +1,6 @@
 // Guarda la app en la tablet para que funcione sin internet.
 // Si cambias index.html, sube el número de versión para que la tablet descargue la nueva.
-const CACHE = 'mi-universo-v22';
+const CACHE = 'mi-universo-v23';
 importScripts('assets.js'); // self.ASSETS: todas las ilustraciones de img/ (se genera al importar imágenes)
 const FILES = ['./', './index.html', './assets.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', ...(self.ASSETS || [])];
 
