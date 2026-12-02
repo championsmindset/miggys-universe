@@ -41,6 +41,7 @@ self.ASSETS = [
  "./img/letras/q-quiya.webp",
  "./img/letras/r-raton.webp",
  "./img/letras/s-sapo.webp",
+ "./img/letras/t-tucan.webp",
  "./img/letras/u-unicornio.webp",
  "./img/letras/v-vaca.webp",
  "./img/letras/w-wallabi.webp",
