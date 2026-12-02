@@ -1,6 +1,6 @@
 // Guarda la app en la tablet para que funcione sin internet.
 // Si cambias index.html, sube el número de versión para que la tablet descargue la nueva.
-const CACHE = 'mi-universo-v20';
+const CACHE = 'mi-universo-v22';
 importScripts('assets.js'); // self.ASSETS: todas las ilustraciones de img/ (se genera al importar imágenes)
 const FILES = ['./', './index.html', './assets.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', ...(self.ASSETS || [])];
 
@@ -21,6 +21,7 @@ self.addEventListener('fetch', e => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true })
-      .then(hit => hit || caches.match('./index.html')))
+      // solo la página misma cae en index.html; un sonido o imagen que falte, falla normal
+      .then(hit => hit || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });
