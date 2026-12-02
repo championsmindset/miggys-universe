@@ -69,16 +69,25 @@ button:active{transform:scale(.93)}
   text-shadow:0 .8vmin 0 rgba(0,0,0,.25)}
 .title{margin:2vmin 0 0;line-height:0}
 .title img{height:20vmin;width:auto;pointer-events:none;filter:drop-shadow(0 1vmin 1vmin rgba(0,0,0,.35))}
-.planets{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;place-items:center;padding:3vmin 5vmin 5vmin}
-@media (orientation:portrait){.planets{grid-template-columns:repeat(2,1fr)}}
+/* 7 botones: acostada 4 arriba y 3 abajo; parada 3 + 3 + 1, siempre centrados */
+.planets{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:3vmin 4vmin;padding:3vmin 5vmin 5vmin;
+  width:100%;max-width:calc(4 * min(24vmin,220px) + 3 * 4vmin + 10vmin);margin:0 auto}
 .planet{
-  width:min(30vmin,240px);background:none;padding:0;
+  width:min(24vmin,220px);background:none;padding:0;
   display:flex;flex-direction:column;align-items:center;gap:1vmin;
   animation:float 4s ease-in-out infinite; animation-delay:var(--d,0s);
 }
 .planet img{width:100%;aspect-ratio:1;display:block;pointer-events:none;-webkit-user-drag:none;
   filter:drop-shadow(0 1.4vmin 1vmin rgba(0,0,0,.35)) drop-shadow(0 0 4vmin color-mix(in srgb,var(--c) 55%,transparent))}
+@media (orientation:portrait){
+  .planets{gap:3vmin;padding:3vmin 3vmin 5vmin;max-width:none}
+  .planet{width:min(27vmin,240px)}
+}
 .planet small{font-size:3.4vmin;text-shadow:0 .4vmin 0 rgba(0,0,0,.35)}
+/* mientras no exista la ilustración del botón: círculo de color con emoji */
+.planet-emo{width:100%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13vmin;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 70%);
+  box-shadow:0 1.4vmin 0 rgba(0,0,0,.25),inset 0 0 0 1vmin rgba(255,255,255,.35)}
 @keyframes float{50%{translate:0 -1.6vmin}}
 
 /* ---------- barra de juego ---------- */
@@ -214,6 +223,22 @@ button:active{transform:scale(.93)}
 .meter{width:40vmin;height:2.4vmin;border-radius:2vmin;background:rgba(255,255,255,.3);overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:#ffd43b;border-radius:2vmin;transition:width 80ms linear}
 
+/* ---------- pizarra ---------- */
+.stage-pizarra{flex-direction:row;align-items:stretch;gap:2.4vmin;padding:1vmin 3vmin 3vmin}
+@media (orientation:portrait){.stage-pizarra{flex-direction:column}}
+.paper{flex:1;min-width:0;min-height:0;position:relative;border-radius:4vmin;background:#fff;overflow:hidden;
+  border:1vmin solid #ffe2b0;box-shadow:0 1.2vmin 0 rgba(0,0,0,.25)}
+.paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.paper canvas.wipe{transition:opacity .35s;opacity:0}
+.palette{flex:none;display:grid;grid-template-columns:repeat(2,auto);gap:2vmin;align-content:center;justify-content:center}
+@media (orientation:portrait){.palette{grid-template-columns:repeat(5,auto)}}
+.paint{width:11vmin;height:11vmin;border-radius:50%;background:var(--c);
+  box-shadow:0 .7vmin 0 rgba(0,0,0,.25),inset 0 0 0 .6vmin rgba(255,255,255,.35)}
+.paint.rainbow{background:conic-gradient(#ef2b2b,#ff8a00,#ffd400,#22b14c,#1f6fff,#8e44d6,#ff6fb5,#ef2b2b)}
+.paint.on{scale:1.15;box-shadow:0 .7vmin 0 rgba(0,0,0,.3),0 0 0 .9vmin #ffd43b}
+.chip.tool{display:flex;align-items:center;justify-content:center;padding:0}
+.chip.tool svg{width:75%;height:75%;display:block}
+
 /* ---------- pantalla de inicio ---------- */
 .start{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;
   padding:3vmin;background:radial-gradient(90% 80% at 50% 40%, #5cc8ff, #1e8fff 55%, #0b5fd6)}
@@ -247,6 +272,7 @@ button:active{transform:scale(.93)}
     <button class="planet" data-game="numeros"  style="--c:#3d9bff;--d:.3s"><img src="img/menu/numeros.webp" alt=""><small>Números</small></button>
     <button class="planet" data-game="idiomas"  style="--c:#a06bff;--d:.9s"><img src="img/menu/idiomas.webp" alt=""><small>Idiomas</small></button>
     <button class="planet" data-game="animales" style="--c:#7bd043;--d:1.5s"><img src="img/menu/animales.webp" alt=""><small>Animales</small></button>
+    <button class="planet" data-game="pizarra"  style="--c:#ffb020;--d:.45s"><img src="img/menu/pizarra.webp" alt=""><small>Pizarra</small></button>
   </div>
 </section>
 
@@ -420,6 +446,7 @@ function allPhrases() {
   add('Se dice'); add('¡Repite conmigo!');
   for (const A of FARM) { add(`¿Cómo hace ${A[2]} ${A[0]}?`); add(A[3]); }
   add('¡Inténtalo otra vez! Toca el micrófono.'); add('Toca el animal para escucharlo.');
+  add('¡A dibujar!'); add('¡Arcoíris!'); add('¡Borrador!'); add('¡Pizarra limpia!');
   return [...P.values()];
 }
 
@@ -699,12 +726,18 @@ const GAMES = {
   numeros:  { icon: '🔢', name: 'Números',  run: gameNumbers },
   idiomas:  { icon: '🌍', name: 'Idiomas',  run: gameLangs },
   animales: { icon: '🐮', name: 'Animales', run: gameAnimals },
+  pizarra:  { icon: '🖍️', name: 'Pizarra',  run: gameDraw },
 };
+// Botón del menú sin ilustración todavía: se ve como círculo de color con emoji.
+document.querySelectorAll('.planet img').forEach(im => {
+  const swap = () => im.replaceWith(h('span', { class: 'planet-emo' }, GAMES[im.closest('.planet').dataset.game].icon));
+  if (im.complete && !im.naturalWidth) swap(); else im.addEventListener('error', swap, { once: true });
+});
 function stopGame() { if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; } hush(); stopSound(); }
 function openGame(id) {
   const g = GAMES[id]; stopGame();
   $('#home').classList.remove('on'); $('#game').classList.add('on');
-  $('#gameTitle').replaceChildren(icon('menu/' + id));
+  $('#gameTitle').replaceChildren(art(g.icon, 'menu/' + id));
   const bar = $('#barExtra'); bar.innerHTML = '';
   const st = $('#stage'); st.innerHTML = ''; st.className = 'stage stage-' + id;
   history.pushState({ g: id }, '');
@@ -1213,6 +1246,115 @@ function gameAnimals(st) {
   }
   show();
   return () => { alive = false; stopMic(); };
+}
+
+/* ================= 7. PIZARRA (dibujar libre) ================= */
+let savedDrawing = null;   // el dibujo se queda guardado mientras la app esté abierta
+function gameDraw(st, bar) {
+  let alive = true;
+  const INK = COLORS.filter(c => c.es !== 'blanco');   // el papel ya es blanco; para borrar está el borrador
+  const SIZES = [1.3, 2.6, 4.6];                         // grosor del trazo en vmin
+  let color = INK[0], rainbow = false, eraser = false, size = 1, hue = 0;
+
+  const paper = h('div', { class: 'paper' }), cv = h('canvas'), g = cv.getContext('2d');
+  const pal = h('div', { class: 'palette' });
+  paper.append(cv); st.append(paper, pal);
+
+  // ---- botones de arriba: grosor, borrador, borrar todo ----
+  const sizeBtn = h('button', { class: 'chip tool', 'aria-label': 'Grosor' });
+  const eraseBtn = h('button', { class: 'chip tool', 'aria-label': 'Borrador', html:
+    '<svg viewBox="0 0 40 40"><g transform="rotate(-35 20 20)"><rect x="6" y="12" width="28" height="16" rx="4" fill="#ff8fb8"/>' +
+    '<rect x="6" y="12" width="10" height="16" rx="4" fill="#4dabf7"/><rect x="13" y="12" width="3" height="16" fill="#4dabf7"/>' +
+    '<rect x="9" y="14" width="22" height="3" rx="1.5" fill="#fff" opacity=".55"/></g></svg>' });
+  const clearBtn = h('button', { class: 'chip tool', 'aria-label': 'Borrar todo', html:
+    '<svg viewBox="0 0 40 40"><rect x="8" y="9" width="24" height="5" rx="2.5" fill="#ff6b6b"/><rect x="16" y="5" width="8" height="5" rx="2" fill="#ff6b6b"/>' +
+    '<path d="M10 15h20l-2 19a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#ff8787"/>' +
+    '<path d="M16 19v13M20 19v13M24 19v13" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>' });
+  bar.append(sizeBtn, eraseBtn, clearBtn);
+  function drawSizeBtn() {
+    const fill = eraser ? '#ff8fb8' : rainbow ? '#ff4d8d' : color.hex;
+    sizeBtn.innerHTML = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="${[5, 9, 14][size]}" fill="${fill}" stroke="#fff" stroke-width="2"/></svg>`;
+  }
+  sizeBtn.addEventListener('click', () => { size = (size + 1) % SIZES.length; tone([523, 659, 784][size], .15, 'triangle', .15); drawSizeBtn(); });
+  eraseBtn.addEventListener('click', () => { SFX.tap(); setTool({ eraser: true }); say('¡Borrador!'); });
+  clearBtn.addEventListener('click', () => {
+    if (cv.classList.contains('wipe')) return;
+    [700, 520, 380].forEach((f, i) => tone(f, .2, 'sine', .12, i * .08));
+    cv.classList.add('wipe');
+    setTimeout(() => { g.clearRect(0, 0, cv.width, cv.height); cv.classList.remove('wipe'); }, 380);
+    say('¡Pizarra limpia!');
+  });
+
+  // ---- paleta de colores ----
+  const swatches = [];
+  for (const c of INK) {
+    const b = h('button', { class: 'paint', style: `--c:${c.hex}`, 'aria-label': c.es });
+    b.addEventListener('click', () => { SFX.tap(); setTool({ color: c }); say(`¡${cap(c.es)}!`); });
+    pal.append(b); swatches.push([b, c]);
+  }
+  const rb = h('button', { class: 'paint rainbow', 'aria-label': 'arcoíris' });
+  rb.addEventListener('click', () => { SFX.tap(); setTool({ rainbow: true }); say('¡Arcoíris!'); });
+  pal.append(rb);
+  function setTool(t) {
+    eraser = !!t.eraser; rainbow = !!t.rainbow; if (t.color) color = t.color;
+    for (const [b, c] of swatches) b.classList.toggle('on', !eraser && !rainbow && c === color);
+    rb.classList.toggle('on', rainbow); eraseBtn.classList.toggle('on', eraser);
+    drawSizeBtn();
+  }
+  setTool({ color });
+
+  // ---- tamaño del papel (se ajusta al girar la tablet sin perder el dibujo) ----
+  function paste(src) {
+    if (!src || !src.width) return;
+    const s = Math.min(cv.width / src.width, cv.height / src.height), w = src.width * s, hh = src.height * s;
+    g.drawImage(src, (cv.width - w) / 2, (cv.height - hh) / 2, w, hh);
+  }
+  function copy() {
+    const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height;
+    c.getContext('2d').drawImage(cv, 0, 0); return c;
+  }
+  let sized = false;
+  function fit() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const w = Math.round(cv.clientWidth * dpr), hh = Math.round(cv.clientHeight * dpr);
+    if (!w || !hh || (sized && cv.width === w && cv.height === hh)) return;
+    const before = sized ? copy() : savedDrawing;
+    cv.width = w; cv.height = hh; sized = true;
+    paste(before);
+  }
+  const ro = new ResizeObserver(fit); ro.observe(paper); fit();
+
+  // ---- dibujar (varios dedos a la vez) ----
+  const fingers = new Map();
+  let rect = null;
+  const pos = e => [(e.clientX - rect.left) * cv.width / rect.width, (e.clientY - rect.top) * cv.height / rect.height];
+  const vmin = () => Math.min(innerWidth, innerHeight) / 100 * (cv.width / rect.width);
+  function line(a, b) {
+    g.globalCompositeOperation = eraser ? 'destination-out' : 'source-over';
+    g.lineCap = g.lineJoin = 'round';
+    g.lineWidth = SIZES[size] * vmin() * (eraser ? 2.2 : 1);
+    if (rainbow) { hue = (hue + Math.hypot(b[0] - a[0], b[1] - a[1]) * .35) % 360; g.strokeStyle = `hsl(${hue},95%,55%)`; }
+    else g.strokeStyle = color.hex;
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] + .01, b[1]); g.stroke();
+  }
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (!rect || !fingers.size) rect = cv.getBoundingClientRect();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    const p = pos(e); fingers.set(e.pointerId, p); line(p, p);
+  });
+  cv.addEventListener('pointermove', e => {
+    let last = fingers.get(e.pointerId);
+    if (!last) return;
+    const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+    for (const ev of evs.length ? evs : [e]) { const p = pos(ev); line(last, p); last = p; }
+    fingers.set(e.pointerId, last);
+  });
+  const lift = e => fingers.delete(e.pointerId);
+  cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+
+  setTimeout(() => { if (alive) sayList([['Pizarra', 'es'], ['¡A dibujar!', 'es']]); }, 0);
+  return () => { alive = false; ro.disconnect(); if (sized) savedDrawing = copy(); };
 }
 
 /* ================= arranque ================= */

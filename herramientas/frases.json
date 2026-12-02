@@ -1,1 +1,1602 @@
-[["es","¡Hola, Miguel! ¡Vamos a jugar!"],["es","Letras"],["es","Figuras"],["es","Colores"],["es","Números"],["es","Idiomas"],["es","Animales"],["es","¡Muy bien!"],["es","¡Bravo!"],["es","¡Excelente!"],["es","¡Genial!"],["es","¡Lo lograste!"],["es","¡Súper!"],["es","¡Eres un campeón!"],["es","¡Fantástico!"],["es","¡Increíble!"],["es","¡Así se hace!"],["es","¡Eso es!"],["es","¡Maravilloso!"],["es","¡Perfecto!"],["es","¡Qué bien lo hiciste!"],["es","¡Muy bien, Miguel!"],["es","¡Bravo, Miguel!"],["es","¡Eres una estrella!"],["es","¡Qué inteligente eres!"],["es","¡Wow, lo hiciste increíble!"],["es","¡Choca esos cinco!"],["es","¡Sí, señor!"],["es","¡Lo hiciste súper bien!"],["es","¡Estoy muy orgullosa de ti!"],["es","¡Eres un genio!"],["es","¡Casi!"],["es","¡Uy, casi!"],["es","¡Inténtalo otra vez!"],["es","¡Tú puedes!"],["es","¡Sigue intentando!"],["es","¡Mmm, ese no es!"],["es","¡Busca otra vez!"],["es","¡Muy cerca!"],["es","¡Vamos, otra vez!"],["es","¡Prueba con otro!"],["es","¡No pasa nada, otra vez!"],["es","¡Tú puedes, Miguel!"],["es","a, de águila"],["es","¿Dónde está el águila?"],["es","Ese es el águila."],["es","¡Águila!"],["es","be, de burro"],["es","¿Dónde está el burro?"],["es","Ese es el burro."],["es","¡Burro!"],["es","ce, de conejo"],["es","¿Dónde está el conejo?"],["es","Ese es el conejo."],["es","¡Conejo!"],["es","de, de delfín"],["es","¿Dónde está el delfín?"],["es","Ese es el delfín."],["es","¡Delfín!"],["es","e, de elefante"],["es","¿Dónde está el elefante?"],["es","Ese es el elefante."],["es","¡Elefante!"],["es","efe, de foca"],["es","¿Dónde está la foca?"],["es","Esa es la foca."],["es","¡Foca!"],["es","ge, de gato"],["es","¿Dónde está el gato?"],["es","Ese es el gato."],["es","¡Gato!"],["es","hache, de hipopótamo"],["es","¿Dónde está el hipopótamo?"],["es","Ese es el hipopótamo."],["es","¡Hipopótamo!"],["es","i, de iguana"],["es","¿Dónde está la iguana?"],["es","Esa es la iguana."],["es","¡Iguana!"],["es","jota, de jirafa"],["es","¿Dónde está la jirafa?"],["es","Esa es la jirafa."],["es","¡Jirafa!"],["es","ka, de koala"],["es","¿Dónde está el koala?"],["es","Ese es el koala."],["es","¡Koala!"],["es","ele, de león"],["es","¿Dónde está el león?"],["es","Ese es el león."],["es","¡León!"],["es","eme, de mono"],["es","¿Dónde está el mono?"],["es","Ese es el mono."],["es","¡Mono!"],["es","ene, de nutria"],["es","¿Dónde está la nutria?"],["es","Esa es la nutria."],["es","¡Nutria!"],["es","eñe, de ñandú"],["es","¿Dónde está el ñandú?"],["es","Ese es el ñandú."],["es","¡Ñandú!"],["es","o, de oso"],["es","¿Dónde está el oso?"],["es","Ese es el oso."],["es","¡Oso!"],["es","pe, de pato"],["es","¿Dónde está el pato?"],["es","Ese es el pato."],["es","¡Pato!"],["es","cu, de quiyá"],["es","¿Dónde está el quiyá?"],["es","Ese es el quiyá."],["es","¡Quiyá!"],["es","erre, de ratón"],["es","¿Dónde está el ratón?"],["es","Ese es el ratón."],["es","¡Ratón!"],["es","ese, de sapo"],["es","¿Dónde está el sapo?"],["es","Ese es el sapo."],["es","¡Sapo!"],["es","te, de tucán"],["es","¿Dónde está el tucán?"],["es","Ese es el tucán."],["es","¡Tucán!"],["es","u, de unicornio"],["es","¿Dónde está el unicornio?"],["es","Ese es el unicornio."],["es","¡Unicornio!"],["es","ve, de vaca"],["es","¿Dónde está la vaca?"],["es","Esa es la vaca."],["es","¡Vaca!"],["es","doble ve, de wallabi"],["es","¿Dónde está el wallabi?"],["es","Ese es el wallabi."],["es","¡Wallabi!"],["es","equis, de xilófago"],["es","¿Dónde está el xilófago?"],["es","Ese es el xilófago."],["es","¡Xilófago!"],["es","ye, de yegua"],["es","¿Dónde está la yegua?"],["es","Esa es la yegua."],["es","¡Yegua!"],["es","zeta, de zebra"],["es","¿Dónde está la zebra?"],["es","Esa es la zebra."],["es","¡Zebra!"],["es","Círculo"],["es","¡Círculo!"],["en","circle"],["es","Corazón"],["es","¡Corazón!"],["en","heart"],["es","Triángulo"],["es","¡Triángulo!"],["en","triangle"],["es","Flecha"],["es","¡Flecha!"],["en","arrow"],["es","Óvalo"],["es","¡Óvalo!"],["en","oval"],["es","Trapecio"],["es","¡Trapecio!"],["en","trapezium"],["es","Forma de ele"],["es","¡Forma de ele!"],["en","L shape"],["es","Semicírculo"],["es","¡Semicírculo!"],["en","half circle"],["es","Estrella"],["es","¡Estrella!"],["en","star"],["es","Cuadrado"],["es","¡Cuadrado!"],["en","square"],["es","Pentágono"],["es","¡Pentágono!"],["en","pentagon"],["es","Paralelogramo"],["es","¡Paralelogramo!"],["en","parallelogram"],["es","Hexágono"],["es","¡Hexágono!"],["en","hexagon"],["es","Rectángulo"],["es","¡Rectángulo!"],["en","rectangle"],["es","Luna"],["es","¡Luna!"],["en","moon"],["es","Cruz"],["es","¡Cruz!"],["en","cross"],["es","¡Pon cada figura en su lugar!"],["es","¡Otra vez!"],["es","¡Toca los globos rojos!"],["es","¡Rojo!"],["es","Ese es rojo."],["es","rojo"],["en","red"],["fr","rouge"],["es","¡Toca los globos azules!"],["es","¡Azul!"],["es","Ese es azul."],["es","azul"],["en","blue"],["fr","bleu"],["es","¡Toca los globos amarillos!"],["es","¡Amarillo!"],["es","Ese es amarillo."],["es","amarillo"],["en","yellow"],["fr","jaune"],["es","¡Toca los globos verdes!"],["es","¡Verde!"],["es","Ese es verde."],["es","verde"],["en","green"],["fr","vert"],["es","¡Toca los globos naranjas!"],["es","¡Naranja!"],["es","Ese es naranja."],["es","naranja"],["en","orange"],["fr","orange"],["es","¡Toca los globos morados!"],["es","¡Morado!"],["es","Ese es morado."],["es","morado"],["en","purple"],["fr","violet"],["es","¡Toca los globos rosas!"],["es","¡Rosa!"],["es","Ese es rosa."],["es","rosa"],["en","pink"],["fr","rose"],["es","¡Toca los globos marrones!"],["es","¡Marrón!"],["es","Ese es marrón."],["es","marrón"],["en","brown"],["fr","marron"],["es","¡Toca los globos negros!"],["es","¡Negro!"],["es","Ese es negro."],["es","negro"],["en","black"],["fr","noir"],["es","¡Toca los globos blancos!"],["es","¡Blanco!"],["es","Ese es blanco."],["es","blanco"],["en","white"],["fr","blanc"],["es","uno"],["es","dos"],["es","tres"],["es","cuatro"],["es","cinco"],["es","seis"],["es","siete"],["es","ocho"],["es","nueve"],["es","diez"],["es","1"],["en","1"],["fr","1"],["es","2"],["en","2"],["fr","2"],["es","3"],["en","3"],["fr","3"],["es","4"],["en","4"],["fr","4"],["es","5"],["en","5"],["fr","5"],["es","6"],["en","6"],["fr","6"],["es","7"],["en","7"],["fr","7"],["es","8"],["en","8"],["fr","8"],["es","9"],["en","9"],["fr","9"],["es","10"],["en","10"],["fr","10"],["es","¡Vamos a contar! Toca cada uno."],["es","¡Es uno!"],["es","¡Son dos!"],["es","¡Son tres!"],["es","¡Son cuatro!"],["es","¡Son cinco!"],["es","¡Son seis!"],["es","¡Son siete!"],["es","¡Son ocho!"],["es","¡Son nueve!"],["es","¡Son diez!"],["es","Español"],["en","English"],["fr","Français"],["es","¿Cómo se dice uno en inglés?"],["es","¿Cómo se dice dos en inglés?"],["es","¿Cómo se dice tres en inglés?"],["es","¿Cómo se dice cuatro en inglés?"],["es","¿Cómo se dice cinco en inglés?"],["es","¿Cómo se dice seis en inglés?"],["es","¿Cómo se dice siete en inglés?"],["es","¿Cómo se dice ocho en inglés?"],["es","¿Cómo se dice nueve en inglés?"],["es","¿Cómo se dice diez en inglés?"],["es","¿Cómo se dice rojo en inglés?"],["es","¿Cómo se dice azul en inglés?"],["es","¿Cómo se dice amarillo en inglés?"],["es","¿Cómo se dice verde en inglés?"],["es","¿Cómo se dice naranja en inglés?"],["es","¿Cómo se dice morado en inglés?"],["es","¿Cómo se dice rosa en inglés?"],["es","¿Cómo se dice marrón en inglés?"],["es","¿Cómo se dice negro en inglés?"],["es","¿Cómo se dice blanco en inglés?"],["es","¿Cómo se dice uno en francés?"],["es","¿Cómo se dice dos en francés?"],["es","¿Cómo se dice tres en francés?"],["es","¿Cómo se dice cuatro en francés?"],["es","¿Cómo se dice cinco en francés?"],["es","¿Cómo se dice seis en francés?"],["es","¿Cómo se dice siete en francés?"],["es","¿Cómo se dice ocho en francés?"],["es","¿Cómo se dice nueve en francés?"],["es","¿Cómo se dice diez en francés?"],["es","¿Cómo se dice rojo en francés?"],["es","¿Cómo se dice azul en francés?"],["es","¿Cómo se dice amarillo en francés?"],["es","¿Cómo se dice verde en francés?"],["es","¿Cómo se dice naranja en francés?"],["es","¿Cómo se dice morado en francés?"],["es","¿Cómo se dice rosa en francés?"],["es","¿Cómo se dice marrón en francés?"],["es","¿Cómo se dice negro en francés?"],["es","¿Cómo se dice blanco en francés?"],["es","Se dice"],["es","¡Repite conmigo!"],["es","¿Cómo hace la vaca?"],["es","¡Muuuuuu!"],["es","¿Cómo hace el perro?"],["es","¡Guau, guau!"],["es","¿Cómo hace el gato?"],["es","¡Miaaau!"],["es","¿Cómo hace el pato?"],["es","¡Cuac, cuac!"],["es","¿Cómo hace la oveja?"],["es","¡Beeeee!"],["es","¿Cómo hace el cerdito?"],["es","¡Oinc, oinc!"],["es","¿Cómo hace el gallo?"],["es","¡Kikirikí!"],["es","¿Cómo hace el león?"],["es","¡Grrrrrr!"],["es","¿Cómo hace el caballo?"],["es","¡Iiiiiiih!"],["es","¿Cómo hace el sapo?"],["es","¡Croac, croac!"],["es","¿Cómo hace el pollito?"],["es","¡Pío, pío!"],["es","¿Cómo hace el lobo?"],["es","¡Auuuuuuu!"],["es","¿Cómo hace el búho?"],["es","¡Uuuh, uuuh!"],["es","¿Cómo hace la abeja?"],["es","¡Bzzzzzz!"],["es","¿Cómo hace la serpiente?"],["es","¡Ssssss!"],["es","¿Cómo hace el mono?"],["es","¡Uh, uh, ah, ah!"],["es","¿Cómo hace el elefante?"],["es","¡Pruuuuu!"],["es","¿Cómo hace el burro?"],["es","¡I-aah, i-aah!"],["es","¡Inténtalo otra vez! Toca el micrófono."],["es","Toca el animal para escucharlo."]]
+[
+ [
+  "es",
+  "¡Hola, Miguel! ¡Vamos a jugar!"
+ ],
+ [
+  "es",
+  "Letras"
+ ],
+ [
+  "es",
+  "Figuras"
+ ],
+ [
+  "es",
+  "Colores"
+ ],
+ [
+  "es",
+  "Números"
+ ],
+ [
+  "es",
+  "Idiomas"
+ ],
+ [
+  "es",
+  "Animales"
+ ],
+ [
+  "es",
+  "¡Muy bien!"
+ ],
+ [
+  "es",
+  "¡Bravo!"
+ ],
+ [
+  "es",
+  "¡Excelente!"
+ ],
+ [
+  "es",
+  "¡Genial!"
+ ],
+ [
+  "es",
+  "¡Lo lograste!"
+ ],
+ [
+  "es",
+  "¡Súper!"
+ ],
+ [
+  "es",
+  "¡Eres un campeón!"
+ ],
+ [
+  "es",
+  "¡Fantástico!"
+ ],
+ [
+  "es",
+  "¡Increíble!"
+ ],
+ [
+  "es",
+  "¡Así se hace!"
+ ],
+ [
+  "es",
+  "¡Eso es!"
+ ],
+ [
+  "es",
+  "¡Maravilloso!"
+ ],
+ [
+  "es",
+  "¡Perfecto!"
+ ],
+ [
+  "es",
+  "¡Qué bien lo hiciste!"
+ ],
+ [
+  "es",
+  "¡Muy bien, Miguel!"
+ ],
+ [
+  "es",
+  "¡Bravo, Miguel!"
+ ],
+ [
+  "es",
+  "¡Eres una estrella!"
+ ],
+ [
+  "es",
+  "¡Qué inteligente eres!"
+ ],
+ [
+  "es",
+  "¡Wow, lo hiciste increíble!"
+ ],
+ [
+  "es",
+  "¡Choca esos cinco!"
+ ],
+ [
+  "es",
+  "¡Sí, señor!"
+ ],
+ [
+  "es",
+  "¡Lo hiciste súper bien!"
+ ],
+ [
+  "es",
+  "¡Estoy muy orgullosa de ti!"
+ ],
+ [
+  "es",
+  "¡Eres un genio!"
+ ],
+ [
+  "es",
+  "¡Casi!"
+ ],
+ [
+  "es",
+  "¡Uy, casi!"
+ ],
+ [
+  "es",
+  "¡Inténtalo otra vez!"
+ ],
+ [
+  "es",
+  "¡Tú puedes!"
+ ],
+ [
+  "es",
+  "¡Sigue intentando!"
+ ],
+ [
+  "es",
+  "¡Mmm, ese no es!"
+ ],
+ [
+  "es",
+  "¡Busca otra vez!"
+ ],
+ [
+  "es",
+  "¡Muy cerca!"
+ ],
+ [
+  "es",
+  "¡Vamos, otra vez!"
+ ],
+ [
+  "es",
+  "¡Prueba con otro!"
+ ],
+ [
+  "es",
+  "¡No pasa nada, otra vez!"
+ ],
+ [
+  "es",
+  "¡Tú puedes, Miguel!"
+ ],
+ [
+  "es",
+  "a, de águila"
+ ],
+ [
+  "es",
+  "¿Dónde está el águila?"
+ ],
+ [
+  "es",
+  "Ese es el águila."
+ ],
+ [
+  "es",
+  "¡Águila!"
+ ],
+ [
+  "es",
+  "be, de burro"
+ ],
+ [
+  "es",
+  "¿Dónde está el burro?"
+ ],
+ [
+  "es",
+  "Ese es el burro."
+ ],
+ [
+  "es",
+  "¡Burro!"
+ ],
+ [
+  "es",
+  "ce, de conejo"
+ ],
+ [
+  "es",
+  "¿Dónde está el conejo?"
+ ],
+ [
+  "es",
+  "Ese es el conejo."
+ ],
+ [
+  "es",
+  "¡Conejo!"
+ ],
+ [
+  "es",
+  "de, de delfín"
+ ],
+ [
+  "es",
+  "¿Dónde está el delfín?"
+ ],
+ [
+  "es",
+  "Ese es el delfín."
+ ],
+ [
+  "es",
+  "¡Delfín!"
+ ],
+ [
+  "es",
+  "e, de elefante"
+ ],
+ [
+  "es",
+  "¿Dónde está el elefante?"
+ ],
+ [
+  "es",
+  "Ese es el elefante."
+ ],
+ [
+  "es",
+  "¡Elefante!"
+ ],
+ [
+  "es",
+  "efe, de foca"
+ ],
+ [
+  "es",
+  "¿Dónde está la foca?"
+ ],
+ [
+  "es",
+  "Esa es la foca."
+ ],
+ [
+  "es",
+  "¡Foca!"
+ ],
+ [
+  "es",
+  "ge, de gato"
+ ],
+ [
+  "es",
+  "¿Dónde está el gato?"
+ ],
+ [
+  "es",
+  "Ese es el gato."
+ ],
+ [
+  "es",
+  "¡Gato!"
+ ],
+ [
+  "es",
+  "hache, de hipopótamo"
+ ],
+ [
+  "es",
+  "¿Dónde está el hipopótamo?"
+ ],
+ [
+  "es",
+  "Ese es el hipopótamo."
+ ],
+ [
+  "es",
+  "¡Hipopótamo!"
+ ],
+ [
+  "es",
+  "i, de iguana"
+ ],
+ [
+  "es",
+  "¿Dónde está la iguana?"
+ ],
+ [
+  "es",
+  "Esa es la iguana."
+ ],
+ [
+  "es",
+  "¡Iguana!"
+ ],
+ [
+  "es",
+  "jota, de jirafa"
+ ],
+ [
+  "es",
+  "¿Dónde está la jirafa?"
+ ],
+ [
+  "es",
+  "Esa es la jirafa."
+ ],
+ [
+  "es",
+  "¡Jirafa!"
+ ],
+ [
+  "es",
+  "ka, de koala"
+ ],
+ [
+  "es",
+  "¿Dónde está el koala?"
+ ],
+ [
+  "es",
+  "Ese es el koala."
+ ],
+ [
+  "es",
+  "¡Koala!"
+ ],
+ [
+  "es",
+  "ele, de león"
+ ],
+ [
+  "es",
+  "¿Dónde está el león?"
+ ],
+ [
+  "es",
+  "Ese es el león."
+ ],
+ [
+  "es",
+  "¡León!"
+ ],
+ [
+  "es",
+  "eme, de mono"
+ ],
+ [
+  "es",
+  "¿Dónde está el mono?"
+ ],
+ [
+  "es",
+  "Ese es el mono."
+ ],
+ [
+  "es",
+  "¡Mono!"
+ ],
+ [
+  "es",
+  "ene, de nutria"
+ ],
+ [
+  "es",
+  "¿Dónde está la nutria?"
+ ],
+ [
+  "es",
+  "Esa es la nutria."
+ ],
+ [
+  "es",
+  "¡Nutria!"
+ ],
+ [
+  "es",
+  "eñe, de ñandú"
+ ],
+ [
+  "es",
+  "¿Dónde está el ñandú?"
+ ],
+ [
+  "es",
+  "Ese es el ñandú."
+ ],
+ [
+  "es",
+  "¡Ñandú!"
+ ],
+ [
+  "es",
+  "o, de oso"
+ ],
+ [
+  "es",
+  "¿Dónde está el oso?"
+ ],
+ [
+  "es",
+  "Ese es el oso."
+ ],
+ [
+  "es",
+  "¡Oso!"
+ ],
+ [
+  "es",
+  "pe, de pato"
+ ],
+ [
+  "es",
+  "¿Dónde está el pato?"
+ ],
+ [
+  "es",
+  "Ese es el pato."
+ ],
+ [
+  "es",
+  "¡Pato!"
+ ],
+ [
+  "es",
+  "cu, de quiyá"
+ ],
+ [
+  "es",
+  "¿Dónde está el quiyá?"
+ ],
+ [
+  "es",
+  "Ese es el quiyá."
+ ],
+ [
+  "es",
+  "¡Quiyá!"
+ ],
+ [
+  "es",
+  "erre, de ratón"
+ ],
+ [
+  "es",
+  "¿Dónde está el ratón?"
+ ],
+ [
+  "es",
+  "Ese es el ratón."
+ ],
+ [
+  "es",
+  "¡Ratón!"
+ ],
+ [
+  "es",
+  "ese, de sapo"
+ ],
+ [
+  "es",
+  "¿Dónde está el sapo?"
+ ],
+ [
+  "es",
+  "Ese es el sapo."
+ ],
+ [
+  "es",
+  "¡Sapo!"
+ ],
+ [
+  "es",
+  "te, de tucán"
+ ],
+ [
+  "es",
+  "¿Dónde está el tucán?"
+ ],
+ [
+  "es",
+  "Ese es el tucán."
+ ],
+ [
+  "es",
+  "¡Tucán!"
+ ],
+ [
+  "es",
+  "u, de unicornio"
+ ],
+ [
+  "es",
+  "¿Dónde está el unicornio?"
+ ],
+ [
+  "es",
+  "Ese es el unicornio."
+ ],
+ [
+  "es",
+  "¡Unicornio!"
+ ],
+ [
+  "es",
+  "ve, de vaca"
+ ],
+ [
+  "es",
+  "¿Dónde está la vaca?"
+ ],
+ [
+  "es",
+  "Esa es la vaca."
+ ],
+ [
+  "es",
+  "¡Vaca!"
+ ],
+ [
+  "es",
+  "doble ve, de wallabi"
+ ],
+ [
+  "es",
+  "¿Dónde está el wallabi?"
+ ],
+ [
+  "es",
+  "Ese es el wallabi."
+ ],
+ [
+  "es",
+  "¡Wallabi!"
+ ],
+ [
+  "es",
+  "equis, de xilófago"
+ ],
+ [
+  "es",
+  "¿Dónde está el xilófago?"
+ ],
+ [
+  "es",
+  "Ese es el xilófago."
+ ],
+ [
+  "es",
+  "¡Xilófago!"
+ ],
+ [
+  "es",
+  "ye, de yegua"
+ ],
+ [
+  "es",
+  "¿Dónde está la yegua?"
+ ],
+ [
+  "es",
+  "Esa es la yegua."
+ ],
+ [
+  "es",
+  "¡Yegua!"
+ ],
+ [
+  "es",
+  "zeta, de zebra"
+ ],
+ [
+  "es",
+  "¿Dónde está la zebra?"
+ ],
+ [
+  "es",
+  "Esa es la zebra."
+ ],
+ [
+  "es",
+  "¡Zebra!"
+ ],
+ [
+  "es",
+  "Círculo"
+ ],
+ [
+  "es",
+  "¡Círculo!"
+ ],
+ [
+  "en",
+  "circle"
+ ],
+ [
+  "es",
+  "Corazón"
+ ],
+ [
+  "es",
+  "¡Corazón!"
+ ],
+ [
+  "en",
+  "heart"
+ ],
+ [
+  "es",
+  "Triángulo"
+ ],
+ [
+  "es",
+  "¡Triángulo!"
+ ],
+ [
+  "en",
+  "triangle"
+ ],
+ [
+  "es",
+  "Flecha"
+ ],
+ [
+  "es",
+  "¡Flecha!"
+ ],
+ [
+  "en",
+  "arrow"
+ ],
+ [
+  "es",
+  "Óvalo"
+ ],
+ [
+  "es",
+  "¡Óvalo!"
+ ],
+ [
+  "en",
+  "oval"
+ ],
+ [
+  "es",
+  "Trapecio"
+ ],
+ [
+  "es",
+  "¡Trapecio!"
+ ],
+ [
+  "en",
+  "trapezium"
+ ],
+ [
+  "es",
+  "Forma de ele"
+ ],
+ [
+  "es",
+  "¡Forma de ele!"
+ ],
+ [
+  "en",
+  "L shape"
+ ],
+ [
+  "es",
+  "Semicírculo"
+ ],
+ [
+  "es",
+  "¡Semicírculo!"
+ ],
+ [
+  "en",
+  "half circle"
+ ],
+ [
+  "es",
+  "Estrella"
+ ],
+ [
+  "es",
+  "¡Estrella!"
+ ],
+ [
+  "en",
+  "star"
+ ],
+ [
+  "es",
+  "Cuadrado"
+ ],
+ [
+  "es",
+  "¡Cuadrado!"
+ ],
+ [
+  "en",
+  "square"
+ ],
+ [
+  "es",
+  "Pentágono"
+ ],
+ [
+  "es",
+  "¡Pentágono!"
+ ],
+ [
+  "en",
+  "pentagon"
+ ],
+ [
+  "es",
+  "Paralelogramo"
+ ],
+ [
+  "es",
+  "¡Paralelogramo!"
+ ],
+ [
+  "en",
+  "parallelogram"
+ ],
+ [
+  "es",
+  "Hexágono"
+ ],
+ [
+  "es",
+  "¡Hexágono!"
+ ],
+ [
+  "en",
+  "hexagon"
+ ],
+ [
+  "es",
+  "Rectángulo"
+ ],
+ [
+  "es",
+  "¡Rectángulo!"
+ ],
+ [
+  "en",
+  "rectangle"
+ ],
+ [
+  "es",
+  "Luna"
+ ],
+ [
+  "es",
+  "¡Luna!"
+ ],
+ [
+  "en",
+  "moon"
+ ],
+ [
+  "es",
+  "Cruz"
+ ],
+ [
+  "es",
+  "¡Cruz!"
+ ],
+ [
+  "en",
+  "cross"
+ ],
+ [
+  "es",
+  "¡Pon cada figura en su lugar!"
+ ],
+ [
+  "es",
+  "¡Otra vez!"
+ ],
+ [
+  "es",
+  "¡Toca los globos rojos!"
+ ],
+ [
+  "es",
+  "¡Rojo!"
+ ],
+ [
+  "es",
+  "Ese es rojo."
+ ],
+ [
+  "es",
+  "rojo"
+ ],
+ [
+  "en",
+  "red"
+ ],
+ [
+  "fr",
+  "rouge"
+ ],
+ [
+  "es",
+  "¡Toca los globos azules!"
+ ],
+ [
+  "es",
+  "¡Azul!"
+ ],
+ [
+  "es",
+  "Ese es azul."
+ ],
+ [
+  "es",
+  "azul"
+ ],
+ [
+  "en",
+  "blue"
+ ],
+ [
+  "fr",
+  "bleu"
+ ],
+ [
+  "es",
+  "¡Toca los globos amarillos!"
+ ],
+ [
+  "es",
+  "¡Amarillo!"
+ ],
+ [
+  "es",
+  "Ese es amarillo."
+ ],
+ [
+  "es",
+  "amarillo"
+ ],
+ [
+  "en",
+  "yellow"
+ ],
+ [
+  "fr",
+  "jaune"
+ ],
+ [
+  "es",
+  "¡Toca los globos verdes!"
+ ],
+ [
+  "es",
+  "¡Verde!"
+ ],
+ [
+  "es",
+  "Ese es verde."
+ ],
+ [
+  "es",
+  "verde"
+ ],
+ [
+  "en",
+  "green"
+ ],
+ [
+  "fr",
+  "vert"
+ ],
+ [
+  "es",
+  "¡Toca los globos naranjas!"
+ ],
+ [
+  "es",
+  "¡Naranja!"
+ ],
+ [
+  "es",
+  "Ese es naranja."
+ ],
+ [
+  "es",
+  "naranja"
+ ],
+ [
+  "en",
+  "orange"
+ ],
+ [
+  "fr",
+  "orange"
+ ],
+ [
+  "es",
+  "¡Toca los globos morados!"
+ ],
+ [
+  "es",
+  "¡Morado!"
+ ],
+ [
+  "es",
+  "Ese es morado."
+ ],
+ [
+  "es",
+  "morado"
+ ],
+ [
+  "en",
+  "purple"
+ ],
+ [
+  "fr",
+  "violet"
+ ],
+ [
+  "es",
+  "¡Toca los globos rosas!"
+ ],
+ [
+  "es",
+  "¡Rosa!"
+ ],
+ [
+  "es",
+  "Ese es rosa."
+ ],
+ [
+  "es",
+  "rosa"
+ ],
+ [
+  "en",
+  "pink"
+ ],
+ [
+  "fr",
+  "rose"
+ ],
+ [
+  "es",
+  "¡Toca los globos marrones!"
+ ],
+ [
+  "es",
+  "¡Marrón!"
+ ],
+ [
+  "es",
+  "Ese es marrón."
+ ],
+ [
+  "es",
+  "marrón"
+ ],
+ [
+  "en",
+  "brown"
+ ],
+ [
+  "fr",
+  "marron"
+ ],
+ [
+  "es",
+  "¡Toca los globos negros!"
+ ],
+ [
+  "es",
+  "¡Negro!"
+ ],
+ [
+  "es",
+  "Ese es negro."
+ ],
+ [
+  "es",
+  "negro"
+ ],
+ [
+  "en",
+  "black"
+ ],
+ [
+  "fr",
+  "noir"
+ ],
+ [
+  "es",
+  "¡Toca los globos blancos!"
+ ],
+ [
+  "es",
+  "¡Blanco!"
+ ],
+ [
+  "es",
+  "Ese es blanco."
+ ],
+ [
+  "es",
+  "blanco"
+ ],
+ [
+  "en",
+  "white"
+ ],
+ [
+  "fr",
+  "blanc"
+ ],
+ [
+  "es",
+  "uno"
+ ],
+ [
+  "es",
+  "dos"
+ ],
+ [
+  "es",
+  "tres"
+ ],
+ [
+  "es",
+  "cuatro"
+ ],
+ [
+  "es",
+  "cinco"
+ ],
+ [
+  "es",
+  "seis"
+ ],
+ [
+  "es",
+  "siete"
+ ],
+ [
+  "es",
+  "ocho"
+ ],
+ [
+  "es",
+  "nueve"
+ ],
+ [
+  "es",
+  "diez"
+ ],
+ [
+  "es",
+  "1"
+ ],
+ [
+  "en",
+  "1"
+ ],
+ [
+  "fr",
+  "1"
+ ],
+ [
+  "es",
+  "2"
+ ],
+ [
+  "en",
+  "2"
+ ],
+ [
+  "fr",
+  "2"
+ ],
+ [
+  "es",
+  "3"
+ ],
+ [
+  "en",
+  "3"
+ ],
+ [
+  "fr",
+  "3"
+ ],
+ [
+  "es",
+  "4"
+ ],
+ [
+  "en",
+  "4"
+ ],
+ [
+  "fr",
+  "4"
+ ],
+ [
+  "es",
+  "5"
+ ],
+ [
+  "en",
+  "5"
+ ],
+ [
+  "fr",
+  "5"
+ ],
+ [
+  "es",
+  "6"
+ ],
+ [
+  "en",
+  "6"
+ ],
+ [
+  "fr",
+  "6"
+ ],
+ [
+  "es",
+  "7"
+ ],
+ [
+  "en",
+  "7"
+ ],
+ [
+  "fr",
+  "7"
+ ],
+ [
+  "es",
+  "8"
+ ],
+ [
+  "en",
+  "8"
+ ],
+ [
+  "fr",
+  "8"
+ ],
+ [
+  "es",
+  "9"
+ ],
+ [
+  "en",
+  "9"
+ ],
+ [
+  "fr",
+  "9"
+ ],
+ [
+  "es",
+  "10"
+ ],
+ [
+  "en",
+  "10"
+ ],
+ [
+  "fr",
+  "10"
+ ],
+ [
+  "es",
+  "¡Vamos a contar! Toca cada uno."
+ ],
+ [
+  "es",
+  "¡Es uno!"
+ ],
+ [
+  "es",
+  "¡Son dos!"
+ ],
+ [
+  "es",
+  "¡Son tres!"
+ ],
+ [
+  "es",
+  "¡Son cuatro!"
+ ],
+ [
+  "es",
+  "¡Son cinco!"
+ ],
+ [
+  "es",
+  "¡Son seis!"
+ ],
+ [
+  "es",
+  "¡Son siete!"
+ ],
+ [
+  "es",
+  "¡Son ocho!"
+ ],
+ [
+  "es",
+  "¡Son nueve!"
+ ],
+ [
+  "es",
+  "¡Son diez!"
+ ],
+ [
+  "es",
+  "Español"
+ ],
+ [
+  "en",
+  "English"
+ ],
+ [
+  "fr",
+  "Français"
+ ],
+ [
+  "es",
+  "¿Cómo se dice uno en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice dos en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice tres en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice cuatro en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice cinco en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice seis en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice siete en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice ocho en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice nueve en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice diez en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice rojo en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice azul en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice amarillo en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice verde en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice naranja en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice morado en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice rosa en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice marrón en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice negro en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice blanco en inglés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice uno en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice dos en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice tres en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice cuatro en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice cinco en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice seis en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice siete en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice ocho en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice nueve en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice diez en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice rojo en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice azul en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice amarillo en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice verde en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice naranja en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice morado en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice rosa en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice marrón en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice negro en francés?"
+ ],
+ [
+  "es",
+  "¿Cómo se dice blanco en francés?"
+ ],
+ [
+  "es",
+  "Se dice"
+ ],
+ [
+  "es",
+  "¡Repite conmigo!"
+ ],
+ [
+  "es",
+  "¿Cómo hace la vaca?"
+ ],
+ [
+  "es",
+  "¡Muuuuuu!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el perro?"
+ ],
+ [
+  "es",
+  "¡Guau, guau!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el gato?"
+ ],
+ [
+  "es",
+  "¡Miaaau!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el pato?"
+ ],
+ [
+  "es",
+  "¡Cuac, cuac!"
+ ],
+ [
+  "es",
+  "¿Cómo hace la oveja?"
+ ],
+ [
+  "es",
+  "¡Beeeee!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el cerdito?"
+ ],
+ [
+  "es",
+  "¡Oinc, oinc!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el gallo?"
+ ],
+ [
+  "es",
+  "¡Kikirikí!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el león?"
+ ],
+ [
+  "es",
+  "¡Grrrrrr!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el caballo?"
+ ],
+ [
+  "es",
+  "¡Iiiiiiih!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el sapo?"
+ ],
+ [
+  "es",
+  "¡Croac, croac!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el pollito?"
+ ],
+ [
+  "es",
+  "¡Pío, pío!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el lobo?"
+ ],
+ [
+  "es",
+  "¡Auuuuuuu!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el búho?"
+ ],
+ [
+  "es",
+  "¡Uuuh, uuuh!"
+ ],
+ [
+  "es",
+  "¿Cómo hace la abeja?"
+ ],
+ [
+  "es",
+  "¡Bzzzzzz!"
+ ],
+ [
+  "es",
+  "¿Cómo hace la serpiente?"
+ ],
+ [
+  "es",
+  "¡Ssssss!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el mono?"
+ ],
+ [
+  "es",
+  "¡Uh, uh, ah, ah!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el elefante?"
+ ],
+ [
+  "es",
+  "¡Pruuuuu!"
+ ],
+ [
+  "es",
+  "¿Cómo hace el burro?"
+ ],
+ [
+  "es",
+  "¡I-aah, i-aah!"
+ ],
+ [
+  "es",
+  "¡Inténtalo otra vez! Toca el micrófono."
+ ],
+ [
+  "es",
+  "Toca el animal para escucharlo."
+ ],
+ [
+  "es",
+  "Pizarra"
+ ],
+ [
+  "es",
+  "¡A dibujar!"
+ ],
+ [
+  "es",
+  "¡Arcoíris!"
+ ],
+ [
+  "es",
+  "¡Borrador!"
+ ],
+ [
+  "es",
+  "¡Pizarra limpia!"
+ ]
+]
