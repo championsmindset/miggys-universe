@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pantalla completa y fondo azul de la portada mientras carga (sin destello blanco) -->
+    <style name="Miggy" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:navigationBarColor">#FF1B0F52</item>
+    </style>
+    <color name="fondo">#FF0B5FD6</color>
+</resources>
