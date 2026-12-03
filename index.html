@@ -136,6 +136,13 @@ button:active{transform:scale(.93)}
 .lcard .le .art{width:1.35em;height:1.35em;margin-top:-1vmin;filter:drop-shadow(0 .5vmin .4vmin rgba(0,0,0,.25))}
 .lcard .lw{font-size:2.4vmin;background:rgba(255,255,255,.9);color:var(--ink);border-radius:2vmin;padding:.2vmin 1.4vmin;margin-top:.4vmin}
 .lgrid.fit{overflow:hidden;align-content:center;justify-content:center;padding:0}
+/* Tablero completo: cada tarjeta usa todo el espacio de su celda (puede ser más alta que ancha)
+   y el animal y la letra crecen con ella. */
+.lgrid.fit .lcard{aspect-ratio:auto;container-type:size;justify-content:flex-end;padding-bottom:3cqh;border-radius:2.4vmin}
+.lgrid.fit .lcard .ll{font-size:36cqmin;top:1cqmin;left:5cqmin;line-height:1;z-index:1}
+.lgrid.fit .lcard .le{font-size:52cqmin;margin:0;line-height:1;flex:none}
+.lgrid.fit .lcard .le .art{width:min(88cqw,70cqh);height:min(88cqw,70cqh);margin:0}
+.lgrid.fit .lcard .lw{font-size:11.5cqmin;margin-top:0;padding:.2cqmin 5cqmin}
 .bar-ask{position:absolute;left:50%;top:50%;translate:-50% -50%;width:13vmin;height:13vmin;margin:0}
 .frow{display:flex;gap:5vmin;justify-content:center;flex-wrap:wrap}
 .lcard.big{width:min(30vmin,260px)}
@@ -824,14 +831,17 @@ function gameLetters(st, bar) {
     const cs = getComputedStyle(st), gap = Math.min(innerWidth, innerHeight) * .016;
     const W = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const H = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    let best = 0, cols = 1;
+    // columnas que dejan el animal más grande; las tarjetas llenan todo el ancho y alto disponible
+    let best = 0, cols = 1, cw = 0, rh = 0;
     for (let c = 1; c <= LETTERS.length; c++) {
       const r = Math.ceil(LETTERS.length / c);
-      const s = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r);
-      if (s > best) { best = s; cols = c; }
+      const w = (W - gap * (c - 1)) / c, hh = (H - gap * (r - 1)) / r;
+      const s = Math.min(w * .88, hh * .7);   // tamaño del animal dentro de la tarjeta
+      if (s > best) { best = s; cols = c; cw = w; rh = Math.min(hh, w * 1.5); }
     }
     grid.style.gap = gap + 'px';
-    grid.style.gridTemplateColumns = `repeat(${cols}, ${Math.floor(best)}px)`;
+    grid.style.gridTemplateColumns = `repeat(${cols}, ${Math.floor(cw)}px)`;
+    grid.style.gridAutoRows = Math.floor(rh) + 'px';
   }
   // ---- buscar: pregunta en el mismo tablero ----
   function nextQuestion() { target = pick(LETTERS); say(ask(target)); }
