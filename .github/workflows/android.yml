@@ -25,7 +25,7 @@ jobs:
           KEY_PASS: ${{ secrets.KEY_PASS }}
           KS_ALIAS: ${{ secrets.KS_ALIAS }}
         run: |
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/miggy.keystore"
+          printf '%s' "$KS_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$RUNNER_TEMP/miggy.keystore"
           export KS_PATH="$RUNNER_TEMP/miggy.keystore"
           gradle assembleRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
